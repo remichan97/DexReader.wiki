@@ -11,6 +11,8 @@ Complete guide to using all features in DexReader.
 5. [History View](#history-view)
 6. [Reader Interface](#reader-interface)
 7. [Settings](#settings)
+   - [Security (App Lock)](#security)
+8. [Keyboard Shortcuts](#keyboard-shortcuts)
 
 ---
 
@@ -261,6 +263,14 @@ Customize DexReader to your preferences.
 - Download location
 - Auto-delete after reading
 
+### Security
+
+- **App Lock** - Protect your library with a passphrase
+- Enable/disable authentication on startup
+- Change or reset your passphrase
+
+See **[App Lock](App-Lock)** for detailed security setup and recovery information.
+
 ### Advanced
 
 - Cache management
@@ -291,3 +301,4 @@ Explore detailed guides for specific features:
 - **[Library Management](Library-Management)** - Collection organization strategies
 - **[Reading Manga](Reading-Manga)** - Optimize your reading experience
 - **[Downloads](Downloads)** - Offline reading best practices
+- **[App Lock](App-Lock)** - Set up privacy protection

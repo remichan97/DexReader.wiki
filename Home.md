@@ -22,7 +22,7 @@ This wiki will be kept up-to-date, but as of now, here's the LLM generated versi
 - **[Reading Manga](Reading-Manga)** - Master the reader interface and controls
 - **[Downloads](Downloads)** - Download chapters for offline reading
 - **[Import & Export](Import-and-Export)** - Transfer your library to/from other apps
-
+- **[App Lock](App-Lock)** - Protect your library with a passphrase
 
 ## ✨ Key Features
 
@@ -30,6 +30,7 @@ This wiki will be kept up-to-date, but as of now, here's the LLM generated versi
 - 📚 **Library Management** - Organize with favorites, collections, and reading history
 - 📖 **Flexible Reader** - Multiple reading modes with zoom and pan controls
 - ⬇️ **Offline Reading** - Download chapters for offline access
+- 🔒 **App Lock** - Protect your library with passphrase authentication
 - 🎨 **Modern UI** - Clean interface following Windows 11 design principles
 - ⚡ **High Performance** - Optimized for smooth reading experience
 

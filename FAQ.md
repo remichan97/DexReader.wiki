@@ -188,6 +188,65 @@ See [Reading Manga](Reading-Manga) for complete list.
 
 ---
 
+## Security & Privacy
+
+### How does App Lock work?
+
+App Lock protects your library with a passphrase. When enabled, DexReader requires authentication on every launch.
+
+**Setup:**
+
+1. Settings → Security
+2. Click "Enable App Lock"
+3. Create passphrase (4-128 characters)
+4. Confirm passphrase
+
+See **[App Lock](App-Lock)** guide for detailed information.
+
+### I forgot my App Lock passphrase. What do I do?
+
+There is no password reset option. You must manually delete the lock file:
+
+**Windows:** Delete `%APPDATA%\dexreader\gatekeeper.lock`  
+**macOS:** Delete `~/Library/Application Support/dexreader/gatekeeper.lock`  
+**Linux:** Delete `~/.config/dexreader/gatekeeper.lock`
+
+This disables App Lock but preserves your library. See [App Lock Recovery](App-Lock#recovery) for detailed steps.
+
+### Is App Lock secure?
+
+App Lock provides **casual privacy protection** against nosy roommates or shared computers. It's not designed for high-security scenarios.
+
+**What it protects:**
+
+- Access through the DexReader app
+
+**What it doesn't protect:**
+
+- Downloaded files on disk (still accessible directly)
+- Settings file
+- Someone with access to your user data folder
+
+For true security, use OS-level encryption (BitLocker, FileVault, LUKS).
+
+### How many failed attempts before lockout?
+
+There is **no permanent lockout**. Instead, DexReader uses exponential delays after each failed attempt (2s, 4s, 8s, 16s, up to 30s max).
+
+This prevents brute-force attacks without permanently locking you out.
+
+### Does App Lock encrypt my data?
+
+No. App Lock only requires authentication to use the app. Your files remain unencrypted on disk.
+
+For encryption, use your operating system's built-in tools:
+
+- **Windows:** BitLocker
+- **macOS:** FileVault  
+- **Linux:** LUKS
+
+---
+
 ## Technical Questions
 
 ### Where is my data stored?

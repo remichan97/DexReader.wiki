@@ -25,7 +25,7 @@ When enabled, App Lock:
 - **Blocks app access** on startup until correct passphrase is entered
 - **Protects your library** - favorites, collections, reading history
 - **Guards your downloads** - offline manga chapters
-- **Secures your settings** - preferences and configurations (in the future we might have an option to ask for passphrase when you reach the Settings with App Lock enabled)
+- **Secures your settings** - preferences and configurations
 
 ### What App Lock Does NOT Protect
 
@@ -106,7 +106,7 @@ When you launch the app with App Lock enabled:
 If you enter an incorrect passphrase, DexReader implements an **exponential delay** to prevent brute-force attacks:
 
 | Attempt | Delay Before Next Try |
-|---------|----------------------|
+| --------- | ---------------------- |
 | 1st fail | 2 seconds |
 | 2nd fail | 4 seconds |
 | 3rd fail | 8 seconds |

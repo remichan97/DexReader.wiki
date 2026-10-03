@@ -1,49 +1,40 @@
-# Welcome to DexReader! 📚
+# DexReader Wiki
 
-DexReader is a modern, cross-platform manga reader for MangaDex built with Electron, React, and TypeScript.
+DexReader is a modern, cross-platform manga reader for [MangaDex](https://mangadex.org/), built with Electron, React, and TypeScript. It's an independent, unofficial project — not affiliated with or endorsed by MangaDex.
 
-This wiki acts as the project's user guide/documentation, easily reachable by using the in-app Help -> Documentation, or by the Wiki link on the repository.
+**Current version**: 1.15.0 · **License**: MIT · **Platforms**: Windows, macOS, Linux
 
-This wiki will be kept up-to-date, but as of now, here's the LLM generated version of the wiki. There are some areas where I have updated them accordingly to the current project state, but there are still lots of rough edges here and there, and I'll do my best to clean them up when I have more time at it
+## Features
 
-## 🚀 Quick Links
+- **Browse & Search** — search MangaDex's library with advanced filters (tags, content rating, status) and save favourite searches as reusable presets
+- **Library Management** — favourites, collections, and reading history, with advanced search syntax across 6 filter types (status, tag, author, artist, year, downloaded)
+- **Flexible Reader** — single page, double page, and vertical scroll modes with zoom and pan
+- **Offline Reading** — parallel chapter downloads for offline access
+- **App Lock** — passphrase-based authentication for library privacy
+- **Multi-Language Support** — British English, American English, and Vietnamese locales
+- **Database Snapshot & Restore** — point-in-time backup/restore of the local library database
+- **Mihon/Tachiyomi Import & Export** — migrate library data to and from Mihon-compatible formats
+- **Native Backup Format** — `.dexreader` backup files for full app state
 
-### For Users
+## Wiki Contents
 
-- **[Getting Started](Getting-Started)** - Install and set up DexReader
-- **[User Guide](User-Guide)** - Learn how to use all features
-- **[FAQ](FAQ)** - Frequently asked questions
-- **[Troubleshooting](Troubleshooting)** - Solutions to common issues
+- **[[Getting Started]]** — prerequisites, setup, dev scripts, building installers
+- **[[Architecture Overview]]** — the three-process Electron model and how the pieces fit together
+- **[[IPC Conventions]]** — channel naming, the handler/registry/preload pipeline, how to add a channel
+- **[[Database]]** — SQLite + Drizzle ORM schema, migrations, repositories
+- **[[Filesystem Security and Image Proxy]]** — `secureFs`, path validation, the `mangadex://` and `local-manga://` protocols
+- **[[State Management]]** — Zustand stores in the renderer
+- **[[Internationalization]]** — locale structure and the British English source-code requirement
+- **[[Contributing]]** — TypeScript standards, commit convention, testing and coverage gates
+- **[[Release Process]]** — versioning, tagging, and the automated release pipeline
 
-### Feature Guides
+## Project Links
 
-- **[Browse & Search](Browse-and-Search)** - Find manga with advanced filters and search presets
-- **[Library Management](Library-Management)** - Organize your collection with favorites and collections
-- **[Reading Manga](Reading-Manga)** - Master the reader interface and controls
-- **[Downloads](Downloads)** - Download chapters for offline reading
-- **[Import & Export](Import-and-Export)** - Transfer your library to/from other apps
-- **[App Lock](App-Lock)** - Protect your library with a passphrase
+- [Repository](https://github.com/remichan97/DexReader)
+- [Releases](https://github.com/remichan97/DexReader/releases)
+- [Issues](https://github.com/remichan97/DexReader/issues)
+- [Discussions](https://github.com/remichan97/DexReader/discussions)
 
-## ✨ Key Features
+---
 
-- 🔍 **Browse & Search** - Search MangaDex's extensive library with advanced filters
-- 📚 **Library Management** - Organize with favorites, collections, and reading history
-- 📖 **Flexible Reader** - Multiple reading modes with zoom and pan controls
-- ⬇️ **Offline Reading** - Download chapters for offline access
-- 🔒 **App Lock** - Protect your library with passphrase authentication
-- 🎨 **Modern UI** - Clean interface following Windows 11 design principles
-- ⚡ **High Performance** - Optimized for smooth reading experience
-
-## 💬 Need Help?
-
-- **Issues**: Report bugs on [GitHub Issues](https://github.com/remichan97/DexReader/issues)
-- **Discussions**: Ask questions on [GitHub Discussions](https://github.com/remichan97/DexReader/discussions)
-
-## 📖 Developer Resources
-
-Looking for technical documentation? Check out the [docs folder](https://github.com/remichan97/DexReader/tree/main/docs) in the repository:
-
-- Architecture documentation
-- API reference
-- Component library
-- Design guidelines
+*This wiki is maintained alongside the codebase. If you spot something out of date, please open an issue or a PR against the `.wiki` repository.*

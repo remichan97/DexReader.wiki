@@ -6,79 +6,67 @@ Common questions about DexReader.
 
 ### What is DexReader?
 
-DexReader is a desktop manga reader application for MangaDex. It's built with Electron, React, and TypeScript, providing a modern interface for browsing, reading, and managing your manga collection from MangaDex.
+DexReader is a desktop manga reader for [MangaDex](https://mangadex.org/), built with Electron, React and TypeScript. It lets you browse and search MangaDex, keep a personal library with collections, read in several modes, download chapters for offline reading and back everything up. It's an independent project, not affiliated with or endorsed by MangaDex.
 
 ### Is DexReader free?
 
-Yes, DexReader is completely free and open-source under the MIT License. The source code is available on [GitHub](https://github.com/remichan97/DexReader).
+Yes. It's free and open source under the MIT licence. The code is on [GitHub](https://github.com/remichan97/DexReader).
 
 ### What platforms does DexReader support?
 
-DexReader is available for:
-
-- **Windows** (10, 11)
-- **macOS** (10.13+)
-- **Linux** (various distributions via AppImage, .deb)
+- **Windows** (installer)
+- **macOS** (DMG). macOS builds are produced automatically but haven't been tested as extensively as Windows and Linux
+- **Linux** (AppImage and `.deb`)
 
 ### Is my data private?
 
-Yes. DexReader stores all data locally on your device:
+Yes. DexReader stores your library, progress and history **locally** on your device:
 
-- No telemetry or tracking
-- No data sent to external servers (except MangaDex API requests)
-- Reading history stays on your device
-- No account required beyond MangaDex access
+- No telemetry, analytics or tracking
+- The only network traffic is to MangaDex (and GitHub, to check for app updates)
+- Nothing about your reading is sent anywhere
 
-We do write logs locally to track how the app is doing, but we don't send them to any tracking, or telemetry services. You can always choose to share these logs with us should you have any issues with the app.
+DexReader does write log files locally to help diagnose problems. They are never sent anywhere automatically. You can open the folder from **Help → Open Logs Folder**, choose how long they're kept in **Settings → Advanced → Logging**, and share them with us if you ask for help.
 
 ### Do I need a MangaDex account?
 
-No, Manga reading is free without a need of an MangaDex account. DexReader will not require your account to read mangas when using the app.
+No. DexReader doesn't use or ask for a MangaDex account.
+
+### Where can I see what changed in each version?
+
+**Help → What's New…** opens the built-in release notes window, which works offline. See [What's New](Changelog-Window).
 
 ---
 
-## Installation & Setup
+## Installation & Updates
 
 ### Why does Windows show a security warning?
 
-DexReader builds are currently unsigned. Windows SmartScreen shows warnings for unsigned applications.
+DexReader builds are currently unsigned, and Windows SmartScreen warns about unsigned apps. Code signing for Windows is expensive, so we haven't been able to sign the app yet.
 
-**To proceed safely:**
+1. Make sure you downloaded it from the official [GitHub Releases](https://github.com/remichan97/DexReader/releases)
+2. Click **More info**
+3. Click **Run anyway**
 
-1. Verify download is from official GitHub Releases
-2. Click "More info"
-3. Click "Run anyway"
-
-Code signing on Windows app is ridiculously expensive, so we have no choice but to leave the app unsigned and have SmartScreen warns you. But you can always take our binaries to services like VirusTotal to scan for them before installing the app on your device.
+You can also scan the installer with a service like VirusTotal first.
 
 ### Why won't macOS open DexReader?
 
-macOS Gatekeeper blocks unsigned applications by default.
-
-**To open:**
-
-1. Right-click DexReader app
-2. Select "Open"
-3. Confirm you want to open it
-4. It will open normally afterward
+macOS Gatekeeper blocks unsigned apps by default. Right-click the app, choose **Open**, then confirm.
 
 ### How do I update DexReader?
 
-There are two ways you can update the app:
+DexReader can update itself. It checks on startup (you can turn that off, or switch on automatic background downloads, under **Settings → Advanced → Application Updates**), or you can check any time with **File → Check for Updates…** (`Ctrl+U`). When an update is ready, click **Restart Now** to install it. After updating, a banner offers **View Release Notes**.
 
-Manual Update:
+You can also download the new installer from GitHub Releases and install it over the top. Your data is kept either way.
 
-1. Download latest version from [GitHub Releases](https://github.com/remichan97/DexReader/releases)
-2. Install over existing installation
-3. Your data is preserved
+### Can I go back to an older version?
 
-Automatically update:
-
-When you first start the app, DexReader will check for any app update and will let you know if it found one. You can then click Download to start the update, then hit Restart Now when the update is ready. This will close the app, install the update, then you'll back to reading your manga when the update is done
+Be careful. Settings carry a version number, and a newer DexReader may upgrade them in a way an older one doesn't understand (for example `1.16.0` moved settings to version 8). **An older version treats settings from a newer one as coming from the future and resets them to defaults.** Your library is stored separately, but export a backup and note down your settings before downgrading.
 
 ### Can I install on multiple devices?
 
-Yes! Install DexReader on as many devices as you want. Use the [Import & Export](Import-and-Export) feature to transfer your library between devices.
+Yes. Use [Import & Export](Import-and-Export) to move your library between them.
 
 ---
 
@@ -86,105 +74,63 @@ Yes! Install DexReader on as many devices as you want. Use the [Import & Export]
 
 ### How do I download manga for offline reading?
 
-See the [Downloads Guide](Downloads) for detailed instructions.
+Click the download button on a chapter, or **Download All** on the manga's page. See the [Downloads Guide](Downloads).
 
-**Quick steps:**
+### Can I read offline?
 
-1. Open manga detail page
-2. Click download icon next to chapter
-3. Chapter downloads for offline reading
+Yes, for downloaded chapters. They load straight from disk. You can also choose **File → Go Offline** to keep DexReader off the network.
 
-### Can I read manga offline?
+### How do I organise my library?
 
-Yes! Download chapters first, then read them without an internet connection. Downloaded chapters load instantly.
+Favourite manga with the heart, create **collections** with the **Collection** button, and search with filters such as `status:ongoing`. See [Library Management](Library-Management).
 
-### How do I organize my library?
+### Can I import my library from Tachiyomi or Mihon?
 
-Use collections to organize manga:
+Yes: **Library → Import Library → From Mihon/Tachiyomi Backup…**. Favourited entries from the English MangaDex source are imported, along with categories (as collections) and reading progress. MangaDex titles from other-language sources are listed afterwards so you can choose to **Add selected**. See [Import & Export](Import-and-Export).
 
-1. Create collections (e.g., "Currently Reading", "Completed")
-2. Add manga to collections from the library
-3. Filter library by collection
+### Is the Tachiyomi export going away?
 
-See [Library Management](Library-Management) for details.
-
-### Can I import my library from Tachiyomi?
-
-Yes! DexReader supports importing from Tachiyomi/Mihon:
-
-1. Export backup from Tachiyomi
-2. Import in DexReader (Settings → Data Management)
-3. Only MangaDex manga will be imported
-
-See [Import & Export](Import-and-Export) for detailed instructions.
-
-### How do I search for manga?
-
-Use the Browse view:
-
-- Type title in search bar
-- Apply filters (tags, content rating, status)
-- Save frequent searches as presets
-
-See [Browse & Search](Browse-and-Search) guide.
+Yes, **the export is deprecated**. DexReader `1.17.0` is the last release that can export to the Tachiyomi backup format (`.tachibk`), and the next release removes the exporter. **Importing `.tachibk` files is not affected**, and DexReader's own `.dexreader` backups remain fully supported. Mihon has announced that `0.21.x` is the last Mihon version that can restore `.tachibk` files, so if you want a Tachiyomi-format backup, export it now and restore it in Mihon `0.21.x` before updating Mihon. Support for Mihon's new format is planned once Mihon publishes it. Details are on the [Import & Export](Import-and-Export#export-to-tachiyomi-format-deprecated) page.
 
 ### What are search presets?
 
-Search presets save your search configuration (query + filters) for quick reuse:
+Presets save your Browse filters (and search text) so you can reuse them. Set one up in the **Filters** dialog and click **Save Preset**. See [Browse & Search](Browse-and-Search).
 
-- Save unlimited presets
-- Set a default preset
-- Load with one click
+### What's the difference between a backup and a restore point?
 
-Great for recurring searches like "Action Shounen - Ongoing".
+A **backup** (`.dexreader`) is a file you choose to save and can move to another computer; importing it *merges* it into your library. A **restore point** (**Settings → Restore Points**) is a snapshot DexReader keeps itself, and restoring one *replaces* your current library and settings and restarts the app. See [Import & Export](Import-and-Export#backups-vs-restore-points).
+
+### What is Incognito mode?
+
+**File → Go Incognito** (`Ctrl+Shift+N`) stops DexReader recording your reading progress and history until you leave it.
 
 ---
 
 ## Reading Experience
 
-### What reading modes are available?
+### What reading modes are there?
 
-We offer three reading modes:
-
-1. **Single Page** - One page at a time
-2. **Double Page** - Two pages side-by-side (like a book)
-3. **Vertical Scroll** - Continuous scrolling
-
-See [Reading Manga](Reading-Manga) for details on each mode.
+**Single Page**, **Double Page** and **Vertical Scroll**. Press `M` in the reader to cycle through them. See [Reading Manga](Reading-Manga).
 
 ### How do I zoom and pan?
 
-- **Zoom:** `Ctrl +/-` or scroll wheel
-- **Pan:** Click and drag when zoomed in
-- **Reset:** `Ctrl 0` or double-click
+`Ctrl` + `+` / `-` or `Ctrl` + mouse wheel to zoom, `Ctrl+0` to reset, `Z` to cycle fit modes, and click and drag to pan once you're zoomed in.
 
-### Does DexReader remember my reading position?
+### Does DexReader remember where I stopped?
 
-Yes! Your last read page is automatically saved:
+Yes. Opening a chapter resumes at the page you left off on (a chapter you finished starts from the beginning), unless you were in Incognito.
 
-- Per-chapter tracking
-- Prompt to resume when reopening
-- Persists across app restarts
+### Can I read webtoons and long strips?
 
-### Can I read webtoons/long strips?
+Yes. Use **Vertical Scroll**. You can set it for just that manga, and everything else keeps your default mode.
 
-Yes! Use **Vertical Scroll Mode** for webtoons:
+### Can I change the chapter order on a manga's page?
 
-1. Open chapter
-2. Select Vertical Scroll from mode selector
-3. Scroll continuously through pages
+Yes. Newest first is the default, and you can switch to **Oldest First** per manga. DexReader remembers the choice for that manga.
 
-### What keyboard shortcuts are available?
+### What keyboard shortcuts are there?
 
-Common shortcuts:
-
-- `→` / `Space` - Next page
-- `←` / `Shift+Space` - Previous page
-- `Esc` - Close reader
-- `F11` - Fullscreen
-- `Ctrl +/-` - Zoom
-
-See [Reading Manga](Reading-Manga) for complete list.
+Press `Ctrl+/` (or **Help → Keyboard Shortcuts…**) for the list. The most useful ones are listed in the [User Guide](User-Guide#keyboard-shortcuts) and [Reading Manga](Reading-Manga#keyboard-shortcuts).
 
 ---
 
@@ -192,58 +138,23 @@ See [Reading Manga](Reading-Manga) for complete list.
 
 ### How does App Lock work?
 
-App Lock protects your library with a passphrase. When enabled, DexReader requires authentication on every launch.
-
-**Setup:**
-
-1. Settings → Security
-2. Click "Enable App Lock"
-3. Create passphrase (4-128 characters)
-4. Confirm passphrase
-
-See **[App Lock](App-Lock)** guide for detailed information.
+App Lock asks for a passphrase every time DexReader starts. Turn it on under **Settings → Security → Enable App Lock** and choose a passphrase of 4 to 128 characters. There's also an option to require the passphrase to open Settings. See [App Lock](App-Lock).
 
 ### I forgot my App Lock passphrase. What do I do?
 
-There is no password reset option. You must manually delete the lock file:
-
-**Windows:** Delete `%APPDATA%\dexreader\gatekeeper.lock`  
-**macOS:** Delete `~/Library/Application Support/dexreader/gatekeeper.lock`  
-**Linux:** Delete `~/.config/dexreader/gatekeeper.lock`
-
-This disables App Lock but preserves your library. See [App Lock Recovery](App-Lock#recovery) for detailed steps.
+There's no reset. You can disable App Lock by deleting the `gatekeeper.lock` file from DexReader's app data folder. Your library is not affected. See [App Lock → Recovery](App-Lock#recovery).
 
 ### Is App Lock secure?
 
-App Lock provides **casual privacy protection** against nosy roommates or shared computers. It's not designed for high-security scenarios.
+It's **casual privacy protection** (nosy housemates, a shared computer), not encryption. Downloaded files and your settings file are still readable on disk. For real protection, use your operating system's disk encryption (BitLocker, FileVault, LUKS).
 
-**What it protects:**
+### How many failed attempts are allowed?
 
-- Access through the DexReader app
+There's no lockout. Each wrong attempt adds a longer delay (2, 4, 8, 16, then 30 seconds) before you can try again.
 
-**What it doesn't protect:**
+### How are downloads protected?
 
-- Downloaded files on disk (still accessible directly)
-- Settings file
-- Someone with access to your user data folder
-
-For true security, use OS-level encryption (BitLocker, FileVault, LUKS).
-
-### How many failed attempts before lockout?
-
-There is **no permanent lockout**. Instead, DexReader uses exponential delays after each failed attempt (2s, 4s, 8s, 16s, up to 30s max).
-
-This prevents brute-force attacks without permanently locking you out.
-
-### Does App Lock encrypt my data?
-
-No. App Lock only requires authentication to use the app. Your files remain unencrypted on disk.
-
-For encryption, use your operating system's built-in tools:
-
-- **Windows:** BitLocker
-- **macOS:** FileVault  
-- **Linux:** LUKS
+They're ordinary files in your downloads folder, protected only by your operating system account. They aren't encrypted.
 
 ---
 
@@ -251,105 +162,49 @@ For encryption, use your operating system's built-in tools:
 
 ### Where is my data stored?
 
-**Default locations:**
-
-- Windows: `%homepath%\.dexreader`
-- macOS: `~/Library/Application Support/DexReader`
-- Linux: `~/.config/DexReader`
-
-**Contents:**
-
-- `dexreader.db` - Database file
-- `downloads/` - Downloaded chapters
-- `cache/` - Image cache
-- `settings.json` - User settings
+- **Library, history and progress:** `dexreader.db` in a `.dexreader` folder in your home directory (for example `C:\Users\<you>\.dexreader`)
+- **Downloads:** `.dexreader/downloads` there, unless you chose another folder in **Settings → Downloads**
+- **Covers cache:** `.dexreader/cache/covers`
+- **Restore points:** `.dexreader/snapshots`
+- **Settings** (`settings.json`, plain text) and **logs:** in DexReader's per-user app data folder (open **Help → Open Logs Folder** and go up one level for the settings)
 
 ### How much storage does DexReader use?
 
-**Base installation:**
-
-- ~200-300 MB (application files)
-
-**Data storage:**
-
-- Database: ~1-10 MB (depends on library size)
-- Cache: Variable (can be cleared)
-- Downloads: Depends on downloaded chapters (typically 5-20 MB per chapter)
+The app itself is a few hundred MB. The database is small (a few MB), caches are adjustable under **Settings → Performance**, and downloads depend on what you save (**Settings → Storage** shows exactly how much, per manga).
 
 ### Can I change the download location?
 
-Yes, in Settings → Downloads → Download Location. However, existing downloads remain in the old location.
+Yes: **Settings → Downloads → Browse…**. Existing downloads stay in the old folder.
 
-### How do I clear the cache?
+### How do I clear caches?
 
-Settings → Advanced → Clear Image Cache
-
-This removes cached manga pages to free up space. Downloaded chapters are not affected.
+**Settings → Performance → Cache Management** has **Clear All Covers** and **Clean Up / Clear All Cache** for the metadata cache. Neither touches your Library or downloads.
 
 ### Does DexReader work behind a proxy?
 
-DexReader respects system proxy settings. Configure your OS proxy settings and DexReader will use them.
+DexReader uses your system's proxy settings. **Settings → Advanced → Network Proxy → Open Proxy Settings** takes you to them.
 
 ### What's the maximum library size?
 
-There's no hard limit. Users have tested with 1000+ manga without issues. Performance depends on your device specifications.
+There's no hard limit. Libraries with over a thousand manga work fine; performance depends on your machine.
 
 ---
 
 ## Troubleshooting
 
-### Manga won't load / "Failed to fetch" error
+### Manga won't load
 
-**Common causes:**
+Check your connection (and that you haven't chosen **File → Go Offline**), check [MangaDex's status](https://status.mangadex.org/), and try again later.
 
-- Internet connection issue
-- MangaDex API temporarily down
-- Chapter not available in your region
+### A download is stuck
 
-**Solutions:**
+It may be queued behind others. Cancel and retry it. See [Downloads → Troubleshooting](Downloads#troubleshooting).
 
-1. Check internet connection
-2. Check [MangaDex Status](https://mangadex.org/status)
-3. Try again later
-4. Try different chapter
+### The app won't start, or says there's a database problem
 
-### Download stuck at 0%
+DexReader can recover from a corrupt database itself: it offers **Back up & reset**, which moves the damaged file aside (it isn't deleted) and starts a fresh one. You can then import a backup or restore a restore point. See [Troubleshooting](Troubleshooting#database-and-startup-problems).
 
-**Possible issues:**
-
-- Internet connectivity
-- MangaDex rate limiting
-- Chapter removed from MangaDex
-
-**Solutions:**
-
-1. Cancel and retry download
-2. Check if chapter is available on MangaDex website
-3. Wait a few minutes (rate limiting)
-4. Check download queue (may be waiting for slot)
-
-### App won't start / crashes on launch
-
-**Try:**
-
-1. Restart computer
-2. Reinstall DexReader
-3. Check if antivirus is blocking
-4. Run as administrator (Windows)
-5. Check logs in data directory
-
-### Database error / corrupt library
-
-**Recovery steps:**
-
-1. Export library if possible (Settings → Data Management)
-2. Close DexReader
-3. Backup `library.db` file
-4. Delete `library.db`
-5. Restart DexReader (creates new database)
-6. Import backup
-
-See [Troubleshooting](Troubleshooting) page for more issues.
+For anything else, see the [Troubleshooting](Troubleshooting) page.
 
 ---
 
@@ -357,54 +212,16 @@ See [Troubleshooting](Troubleshooting) page for more issues.
 
 ### Will there be a mobile version?
 
-DexReader is currently desktop-only. Mobile support is not planned in the immediate future. For mobile, consider Tachiyomi (Android) or Paperback (iOS), both support MangaDex.
+DexReader is desktop-only, and mobile isn't planned. For mobile, consider apps that support MangaDex such as Mihon or Paperback.
 
-### Can I sync my reading progress with [service_name]?
+### Will other manga sources be supported?
 
-Not yet. Reading progress sync with [service_name] is planned for a future update.
+No. DexReader is built specifically for MangaDex to keep it focused and maintainable.
 
-### Will there be support for other manga sources?
+### Where do I request features or report bugs?
 
-DexReader is specifically designed for MangaDex. Support for other sources is not planned to keep the app focused and maintainable.
-
-### When will [feature] be added?
-
-We don't have a fixed timeline for adding new features, as they are added/updated/deprecated version by version, but if you'd like to suggest a feature, feel free to drop by the Issues pages, see if there's anyone with the same idea, or propose one if what you're looking for is a new thing entirely.
-
-### Where can I request features?
-
-Please open a [GitHub Issue](https://github.com/remichan97/DexReader/issues) and we'll take a look at them!
-
-### Where can I report bugs?
-
-Please open an [Issues](https://github.com/remichan97/DexReader/issues), use the provided templates to create the issue, and we'll take a look at them!
+Open a [GitHub issue](https://github.com/remichan97/DexReader/issues) using the templates (or use **Help → Report an Issue**), after checking whether someone has already raised it. For questions, use [Discussions](https://github.com/remichan97/DexReader/discussions).
 
 ---
 
-## Privacy & Security
-
-### What data does DexReader collect?
-
-None. DexReader:
-
-- ✅ Stores data locally on your device
-- ✅ Only communicates with MangaDex API
-- ❌ No telemetry or analytics
-- ❌ No tracking
-- ❌ No data sent to third parties
-
-### Is my reading history shared?
-
-No. Your reading history is stored locally and never transmitted anywhere except when you explicitly export it.
-
-### How are downloads secured?
-
-Downloaded chapters are stored in your user data directory with standard file system permissions. They're not encrypted but are protected by your OS user account.
-
-### Can I use a VPN?
-
-Yes, DexReader works normally with VPNs.
-
----
-
-Still have questions? Ask in [GitHub Discussions](https://github.com/remichan97/DexReader/discussions)!
+Still have questions? Ask in [GitHub Discussions](https://github.com/remichan97/DexReader/discussions).

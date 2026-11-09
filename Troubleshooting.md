@@ -1,53 +1,62 @@
 # Troubleshooting Guide
 
-Solutions to common issues in DexReader.
+Solutions to common problems. If yours isn't here, see [Getting Help](#getting-help).
+
+> **Before big troubleshooting steps**, protect your data: create a **Restore Point** (**Settings → Restore Points → Create Restore Point Now**) and export a backup (**Library → Export Library → To DexReader Backup…**).
+
+## Contents
+
+- [Installation](#installation-issues)
+- [Connection](#connection-issues)
+- [Reading](#reading-issues)
+- [Downloads](#download-issues)
+- [Library](#library-issues)
+- [Import & export](#import--export-issues)
+- [Performance](#performance-issues)
+- [Database and startup problems](#database-and-startup-problems)
+- [Restore Points](#restore-points)
+- [Settings](#settings-issues)
+- [App Lock](#app-lock-issues)
+- [Updates](#update-issues)
+- [Getting help](#getting-help)
+
+---
 
 ## Installation Issues
 
-### Windows: "Windows protected your PC" warning
+### Windows: "Windows protected your PC"
 
-**Cause:** Unsigned application triggering SmartScreen.
+**Cause:** the installer is unsigned, which triggers SmartScreen.
 
-**Solution:**
+1. Click **More info**
+2. Click **Run anyway**
 
-1. Click "More info"
-2. Click "Run anyway"
-3. DexReader will install normally
+Only download from the [official GitHub Releases](https://github.com/remichan97/DexReader/releases).
 
-**Verification:** Download only from [official GitHub Releases](https://github.com/remichan97/DexReader/releases).
+### macOS: "Cannot open because the developer cannot be verified"
 
-### macOS: "Cannot open because developer cannot be verified"
+**Cause:** macOS Gatekeeper blocks unsigned apps.
 
-**Cause:** macOS Gatekeeper blocking unsigned app.
+1. Right-click **DexReader**
+2. Choose **Open**
+3. Click **Open** in the dialog. Later launches work normally
 
-**Solution:**
-
-1. Right-click DexReader.app
-2. Select "Open"
-3. Click "Open" in confirmation dialog
-4. Subsequent opens will work normally
-
-**Alternative:**
+If that doesn't help:
 
 ```bash
 xattr -cr /Applications/DexReader.app
 ```
 
-### Linux: AppImage won't run
+### Linux: the AppImage won't run
 
-**Cause:** File not executable or missing dependencies.
-
-**Solution:**
+Make it executable and run it:
 
 ```bash
-# Make executable
 chmod +x dexreader-*.AppImage
-
-# Run
 ./dexreader-*.AppImage
 ```
 
-**Missing FUSE:**
+If it complains about FUSE:
 
 ```bash
 # Ubuntu/Debian
@@ -60,17 +69,10 @@ sudo dnf install fuse fuse-libs
 sudo pacman -S fuse2
 ```
 
-### Linux: .deb installation fails
-
-**Error:** "Dependency issues"
-
-**Solution:**
+### Linux: the `.deb` fails to install
 
 ```bash
-# Install dependencies first
 sudo apt --fix-broken install
-
-# Then install DexReader
 sudo dpkg -i dexreader-*.deb
 ```
 
@@ -78,608 +80,225 @@ sudo dpkg -i dexreader-*.deb
 
 ## Connection Issues
 
-### "Failed to fetch manga" error
+### "Couldn't load manga" or "Failed to fetch"
 
-**Possible Causes:**
+1. Check your internet connection
+2. Check **File** in the menu bar. If it says **Go Online**, you're in offline mode; click it
+3. Check [MangaDex's status](https://status.mangadex.org/)
+4. Click **Show technical details** on the error for more information
+5. Try again later. MangaDex can be busy at peak times
 
-1. No internet connection
-2. MangaDex API down
-3. Rate limiting
-4. Network firewall blocking
+DexReader switches to offline mode by itself when it can't reach MangaDex, and checks again regularly. While offline, Browse is unavailable, the Library shows downloaded titles only, and only downloaded chapters can be read.
 
-**Solutions:**
+### Firewall, VPN or proxy
 
-**Check Internet:**
+- Allow DexReader through your firewall
+- DexReader uses your **system proxy settings**. **Settings → Advanced → Network Proxy → Open Proxy Settings** opens them
+- Try turning a VPN off briefly. Some networks and regions restrict MangaDex
 
-```bash
-# Test connection
-ping mangadex.org
-```
+### Slow loading or time-outs
 
-**Check MangaDex Status:**
-
-- Visit <https://mangadex.org/>
-- Check <https://status.mangadex.org/>
-
-**Firewall Issues:**
-
-- Allow DexReader through firewall
-- Windows: Settings → Firewall → Allow an app
-- macOS: System Preferences → Security → Firewall Options
-- Linux: Check iptables/ufw rules
-
-**VPN/Proxy:**
-
-- Try disabling VPN temporarily
-- Configure proxy in system settings
-- Some regions may have MangaDex access restrictions
-
-### Slow loading / timeout errors
-
-**Causes:**
-
-- Slow internet connection
-- MangaDex server congestion
-- Large manga chapters
-
-**Solutions:**
-
-1. **Reduce image quality:**
-   - Settings → Reader → Image Quality → Medium/Low
-
-2. **Clear cache:**
-   - Settings → Advanced → Clear Cache
-
-3. **Check bandwidth:**
-   - Close other bandwidth-heavy applications
-   - Pause downloads temporarily
-
-4. **Try different time:**
-   - MangaDex may be congested during peak hours
-   - Try early morning or late night
-
-### Proxy configuration
-
-**System Proxy:**
-
-DexReader uses system proxy settings.
-
-**Windows:**
-
-- Settings → Network & Internet → Proxy
-
-**macOS:**
-
-- System Preferences → Network → Advanced → Proxies
-
-**Linux:**
-
-```bash
-# Environment variables
-export HTTP_PROXY="http://proxy.example.com:8080"
-export HTTPS_PROXY="https://proxy.example.com:8080"
-```
+- Switch **Settings → Reader → Image quality** to **Data Saver**
+- Close other bandwidth-heavy programs, or pause downloads
+- Try off-peak hours
 
 ---
 
 ## Reading Issues
 
-### Pages won't load / blank pages
+### Pages won't load or are blank
 
-**Causes:**
+1. Go back and reopen the chapter
+2. Check you're online (not **Go Offline**)
+3. Open the chapter on the MangaDex website. If it fails there too, it's a MangaDex problem
+4. Once a chapter loads, you can download it to read it from disk next time
 
-- Network connectivity
-- Corrupted cache
-- Chapter unavailable
+### "This chapter isn't downloaded. You need to be online to read it."
 
-**Solutions:**
+You're offline and the chapter isn't saved on your computer. Go online (**File → Go Online**), or read a downloaded chapter instead.
 
-**Refresh page:**
+### Keyboard shortcuts don't work
 
-1. Close reader
-2. Reopen chapter
-3. Pages should reload
+Click inside the DexReader window so it has focus. See [Reading Manga](Reading-Manga#keyboard-shortcuts) for the list.
 
-**Clear image cache:**
+### The page is too big or too small
 
-1. Settings → Advanced → Clear Image Cache
-2. Reopen chapter
+Press `Ctrl+0` to reset the zoom, or `Z` to cycle through the fit modes.
 
-**Verify chapter availability:**
+### Double-page pairs look wrong
 
-- Open chapter on MangaDex website
-- If unavailable there, it's a MangaDex issue
+Toggle **Skip cover pages** or **Read right-to-left** in the reader's settings, or use Single Page for that manga.
 
-### Reader controls not responding
+### Reading progress isn't saving
 
-**Keyboard shortcuts not working:**
-
-**Check:**
-
-1. DexReader window has focus (click on it)
-2. No other apps intercepting keys
-3. Keyboard layout set correctly
-
-**Try:**
-
-- Use mouse controls instead
-- Restart DexReader
-- Check Settings → Shortcuts for conflicts
-
-**Mouse controls not working:**
-
-**Try:**
-
-1. Toggle fullscreen mode (`F11`)
-2. Restart reader
-3. Check if page is still loading
-
-### Zoom issues / page won't fit screen
-
-**Problem:** Page too large or too small
-
-**Solutions:**
-
-**Reset zoom:**
-
-- Press `Ctrl 0`
-- Or double-click page
-
-**Change fit mode:**
-
-1. Open reader settings (bottom bar)
-2. Select different fit option:
-   - Fit to Width
-   - Fit to Height
-   - Fit to Screen
-   - Original Size
-
-**Persistent issues:**
-
-- Try different reading mode
-- Check display scaling (OS settings)
-- Restart DexReader
-
-### Double page mode not working correctly
-
-**Pages in wrong order:**
-
-**Check reading direction:**
-
-1. Reader settings → Reading Direction
-2. Should be "Right-to-Left" for manga
-3. "Left-to-Right" for western comics
-
-**Pages not paired correctly:**
-
-- Some chapters have odd page counts
-- First/last pages may appear alone (normal)
-- Try single page mode if problematic
+Check you haven't gone **Incognito** (**File → Go Incognito** toggles it; the reader shows an *Incognito* badge while it's on).
 
 ---
 
 ## Download Issues
 
-### Downloads stuck at 0%
+### A download is stuck or fails
 
-**Causes:**
+- It may be waiting in the queue. The limit is **Settings → Downloads → Maximum concurrent downloads** (default 3)
+- Cancel it and queue it again, or click **Retry** / **Retry All Failed**
+- Check the chapter still exists on MangaDex
+- MangaDex rate-limits requests, so large queues take time. Wait a few minutes
 
-- Internet connectivity
-- MangaDex rate limiting
-- Download queue full
-- Chapter unavailable
+### "Disk write error" or the disk is full
 
-**Solutions:**
+Free space: delete downloads you've finished with under **Settings → Storage**, or choose another downloads folder.
 
-**Cancel and retry:**
+### Changing the download folder didn't work
 
-1. Go to Downloads view
-2. Cancel stuck download
-3. Wait 30 seconds
-4. Retry download
+The folder must exist, be writable and not be a protected system folder. DexReader also refuses folders that are symbolic links or junctions (or inside one), so choose a normal folder. If a saved folder is missing at startup (a drive was unplugged, say), DexReader falls back to the default folder.
 
-**Check download queue:**
+### Downloaded chapters are missing
 
-- Max 3 simultaneous downloads (default)
-- Others wait in queue
-- Be patient for queue to process
-
-**Rate limiting:**
-
-- MangaDex may limit download frequency
-- Wait 5-10 minutes between retries
-- Reduce parallel downloads (Settings)
-
-### Download fails with error
-
-**Common errors:**
-
-**"Chapter not found":**
-
-- Chapter removed from MangaDex
-- Check if available on website
-- Try different chapter
-
-**"Network error":**
-
-- Internet connection issue
-- Retry download
-- Check firewall/antivirus
-
-**"Disk write error":**
-
-- Insufficient storage space
-- Check free space
-- Clean up old downloads
-- Change download location (Settings)
-
-### Can't delete downloads
-
-**"File in use" error:**
-
-**Solutions:**
-
-1. Close reader if chapter is open
-2. Close other DexReader windows
-3. Restart DexReader
-4. Try again
-
-**Permission errors:**
-
-- Run as administrator (Windows)
-- Check folder permissions
-- Verify download location is writable
-
-### Downloads disappearing
-
-**Possible causes:**
-
-- Antivirus quarantining files
-- Disk corruption
-- Manual file deletion
-- Wrong download location
-
-**Solutions:**
-
-**Check antivirus:**
-
-- Review quarantine/log
-- Add DexReader to exceptions
-
-**Verify download location:**
-
-- Settings → Downloads → Download Location
-- Check if files exist in that folder
-
-**Database corruption:**
-
-- Downloads view shows metadata
-- Actual files may be missing
-- Re-download chapters if needed
+1. Click **Open Folder** in the Downloads view and check the files are there
+2. Check you haven't changed the download location
+3. Check your antivirus hasn't quarantined them
+4. If the files are gone, remove the entries and download the chapters again
 
 ---
 
 ## Library Issues
 
-### Manga missing from library
+### A manga is missing from my Library
 
-**Causes:**
+- Check its heart is filled on its page
+- Clear the Library search box and filters
+- If you're offline, only downloaded titles are shown
+- Check the **Include downloaded titles** toggle
 
-- Not favorited
-- Filters hiding it
-- Database issue
+### Library search isn't working
 
-**Solutions:**
+Use `filter:value`, not `filter = value`, and separate filters with spaces: `status:ongoing tag:romance author:"Oda Eiichiro"`. `status:` takes `ongoing`, `completed`, `hiatus` or `cancelled`. See [Library Management](Library-Management#searching-the-library).
 
-**Check favorite status:**
+### Dates in History look absurd (years like 57589)
 
-1. Search for manga in Browse
-2. Verify heart icon is filled
-3. Re-favorite if needed
+Imports from Mihon/Tachiyomi before `1.17.0` stored dates incorrectly. `1.17.0` fixes the import **and repairs existing data automatically the first time it starts**. If you're still on an older version, update.
 
-**Check filters:**
+### Newest chapters missing on a long series
 
-1. Go to Library view
-2. Clear all search/filters
-3. Check if manga appears
+Fixed in `1.17.0`: older versions only loaded the first 100 chapters of a series. Update, and open the manga's page again. Chapters load in the background, with a progress note.
 
-**Database refresh:**
+---
 
-1. Settings → Advanced → Rebuild Library Index
-2. Wait for completion
-3. Check library again
+## Import & Export Issues
 
-### "Check for updates" not finding new chapters
+### Mihon/Tachiyomi import fails
 
-**Possible causes:**
+| Message                                                              | What to do                                                  |
+| -------------------------------------------------------------------- | ----------------------------------------------------------- |
+| *JSON backups aren't supported. Use a .tachibk or .proto.gz backup.* | Create a normal (non-JSON) backup in Mihon/Tachiyomi        |
+| *The backup file is empty.*                                          | Create the backup again                                     |
+| *This file isn't a valid Tachiyomi/Mihon backup, or it is damaged.*  | Check it's the right file; copy it again                    |
+| *The backup file has been moved or deleted…*                         | Keep the file in place until you've finished adding titles  |
 
-- No internet connection
-- MangaDex API issue
-- No new chapters actually available
-- Cache outdated
+### Titles are missing after a Mihon/Tachiyomi import
 
-**Solutions:**
+Only favourited entries from the **English MangaDex** source import automatically. Other-language MangaDex titles are listed in the result window with checkboxes: tick them and click **Add selected**. Entries from other (non-MangaDex) sources can't be imported.
 
-**Verify manually:**
+### "Backup already in progress"
 
-- Check manga on MangaDex website
-- Confirm new chapters exist
-- Note chapter numbers/dates
+Only one import or export can run at a time. Finish or close the current one first.
 
-**Force refresh:**
+### I can't find the Tachiyomi export
 
-1. Open manga detail page
-2. Pull to refresh / click refresh button
-3. Check again
+It's deprecated: `1.17.0` is the last release that can export `.tachibk`, and the next release removes the exporter. See [Import & Export](Import-and-Export#export-to-tachiyomi-format-deprecated). If you need it later, install `1.17.x` from the releases page.
 
-**Clear cache and retry:**
+### A DexReader backup didn't restore my settings
 
-1. Settings → Advanced → Clear Cache
-2. Run "Check for updates" again
-
-### Advanced search syntax not working
-
-**Common mistakes:**
-
-**Incorrect:**
-
-```
-status = reading
-tag:action,romance
-author: Oda
-```
-
-**Correct:**
-
-```
-status:reading
-tag:action tag:romance
-author:"Oda Eiichiro"
-```
-
-**Rules:**
-
-- Use `:` not `=`
-- Separate multiple filters with spaces
-- Use quotes for multi-word values
-- No commas between filters
-
-**Still not working:**
-
-- Check spelling of filter names
-- Verify manga has matching metadata
-- Try simpler search first
+Settings aren't in `.dexreader` backups (they're stored separately). Importing merges library data into what you already have. To roll back *everything*, including settings, use a [Restore Point](#restore-points).
 
 ---
 
 ## Performance Issues
 
-### DexReader slow to start
+### DexReader is slow to start
 
-**Causes:**
+- Turn off **Settings → Advanced → Automatically check for updates**
+- Add DexReader to your antivirus exclusions
+- Free disk space and clear caches (**Settings → Performance → Cache Management**)
 
-- Large library
-- Antivirus scanning
-- Low disk space
-- Startup checks enabled
+### High memory use
 
-**Solutions:**
+Memory grows while reading because chapters are cached. Lower **Settings → Performance → Chapter Cache Size** to **Low**, restart DexReader, and close other heavy programs.
 
-**Disable startup checks:**
+### The interface lags or shows visual glitches
 
-- Settings → General → Uncheck "Check for updates on startup"
-
-**Antivirus exclusion:**
-
-- Add DexReader to antivirus exceptions
-- Windows Defender: Settings → Add exclusion
-
-**Free up disk space:**
-
-- Delete old downloads
-- Clear cache
-- Remove unused programs
-
-**Upgrade hardware:**
-
-- DexReader runs well on modest hardware
-- Consider SSD if using HDD
-- More RAM helps with large libraries
-
-### High memory usage
-
-**Normal behavior:**
-
-- 200-400 MB idle
-- 500-800 MB when reading (image cache)
-- Spikes during downloads
-
-**Excessive usage (>1-2 GB):**
-
-**Solutions:**
-
-1. Close unused DexReader windows
-2. Clear image cache
-3. Reduce parallel downloads
-4. Restart DexReader
-
-**Memory leak suspected:**
-
-- Note exact steps to reproduce
-- Report issue on GitHub with details
-
-### UI feels laggy
-
-**Causes:**
-
-- Integrated graphics
-- Many background tasks
-- Large library
-- Outdated GPU drivers
-
-**Solutions:**
-
-**Hardware acceleration:**
-
-1. Settings → Advanced → Enable Hardware Acceleration
-2. Restart DexReader
-
-**Reduce visual effects:**
-
-- Use less demanding theme
-- Disable animations (if option available)
-
-**Update drivers:**
-
-- Update GPU drivers (NVIDIA, AMD, Intel)
-- Restart after update
-
-**Close background apps:**
-
-- Free up system resources
-- Close browser tabs
-- Pause other downloads
+Toggle **Settings → Advanced → Use hardware acceleration** (it takes effect after a restart) and update your graphics drivers.
 
 ---
 
-## Database Issues
+## Database and Startup Problems
 
-### "Database locked" error
+DexReader keeps your library in `dexreader.db` inside a `.dexreader` folder in your home directory.
 
-**Cause:** Multiple DexReader instances or corrupted lock.
+### "DexReader couldn't open its database"
 
-**Solution:**
+The file is probably corrupted. DexReader offers:
 
-**Close all instances:**
+- **Back up & reset:** moves the broken file aside (it's renamed `*.corrupt-<timestamp>`, **not deleted**) and starts a fresh, empty database. Then restore a [Restore Point](#restore-points) or import a `.dexreader` backup
+- **Quit**
 
-1. Close all DexReader windows
-2. Check Task Manager/Activity Monitor
-3. End any lingering processes
-4. Restart DexReader
+If it says it *still* couldn't recover, reinstall the app, or [get help](#getting-help) with your log files.
 
-**Remove lock file:**
+### "DexReader couldn't update its database for this version"
 
-```bash
-# Windows
-del %APPDATA%\DexReader\library.db-lock
+This means a bug in that release, not a problem with your data: your library and history are untouched. Click **Copy diagnostic info** and report it on GitHub, use **Previous releases** to go back to the last working version (see the downgrade note below), then **Quit**.
 
-# macOS/Linux
-rm ~/Library/Application\ Support/DexReader/library.db-lock
-```
+### "Database locked"
 
-### "Database corrupted" error
+Make sure only one DexReader is running. Check Task Manager (or Activity Monitor) for leftover processes, close them and restart.
 
-**Critical issue:** Requires database recovery.
+### Downgrading
 
-**Recovery steps:**
+Settings carry a version, and **an older DexReader treats settings from a newer one as coming from the future and resets them to defaults.** Your library is separate, but create a backup and note your settings first.
 
-**1. Backup current database:**
+---
 
-```bash
-# Windows
-copy %APPDATA%\DexReader\library.db %USERPROFILE%\Desktop\library-backup.db
+## Restore Points
 
-# macOS
-cp ~/Library/Application\ Support/DexReader/library.db ~/Desktop/library-backup.db
+Restore Points are snapshots of your library database and settings, kept by DexReader in `.dexreader/snapshots`. Manage them under **Settings → Restore Points**:
 
-# Linux
-cp ~/.config/DexReader/library.db ~/library-backup.db
-```
+- **Enable restore points**, choose the **Automatic interval** (in hours) and how many to keep
+- DexReader takes one **on startup** once the interval has passed, and **Create Restore Point Now** makes one any time
+- Each one is labelled *Manual* or *Automatic*
+- **Restore** replaces your current library and settings with that snapshot and **restarts the app**, so anything added since is lost. You must confirm
+- **Delete** a restore point you don't need
 
-**2. Export library (if possible):**
-
-- Settings → Data Management → Export Library
-- Save backup file
-
-**3. Rebuild database:**
-
-- Settings → Advanced → Rebuild Database
-- Or delete `library.db` and restart
-
-**4. Import backup:**
-
-- Import previously exported library
-
-**Prevention:**
-
-- Regular exports/backups
-- Don't force quit DexReader
-- Ensure clean shutdowns
-
-### Migration errors on app update
-
-**Error:** "Database schema version mismatch"
-
-**Cause:** Failed automatic migration.
-
-**Solution:**
-
-**Automatic retry:**
-
-1. Close DexReader
-2. Restart (migration retries)
-
-**Manual migration:**
-
-1. Export library first (if possible)
-2. Delete database file
-3. Restart DexReader
-4. Import backup
-
-**Rollback:**
-
-1. Uninstall current version
-2. Install previous version
-3. Export library
-4. Update to latest
-5. Import library
+> Create a manual restore point (or export a backup) **before updating** or trying something risky. The automatic snapshot at startup can be taken after an update has already adjusted your data, so it isn't a guaranteed "before" copy.
 
 ---
 
 ## Settings Issues
 
-### Settings not saving
+### Settings aren't saving
 
-**Causes:**
+Settings **save automatically** (there's no Save button). If a change needs a restart (display language, hardware acceleration), a banner offers **Restart Now**. If changes still don't stick, check you have write access to DexReader's app data folder and that the disk isn't full.
 
-- Permission issues
-- Disk full
-- App crash during save
-- Corrupted preferences file
+### Resetting settings
 
-**Solutions:**
+**Settings → Advanced → Danger Zone → Reset Settings** restores the defaults. Your library and progress are not touched, but App Lock is reset too. **Open Settings File** opens `settings.json` in your editor if you want to inspect it.
 
-**Check permissions:**
+If you edited `settings.json` by hand and DexReader now won't start, delete the file (it's recreated with defaults) or fix the typo.
 
-- Verify write access to data directory
-- Run as administrator (Windows)
+### Theme or accent colour isn't applying
 
-**Reset preferences:**
+Change it again in **Settings → Appearance** (use **Use System** to go back to the system accent), and restart DexReader if needed.
 
-```bash
-# Windows
-del %APPDATA%\DexReader\preferences.json
+---
 
-# macOS
-rm ~/Library/Application\ Support/DexReader/preferences.json
+## App Lock Issues
 
-# Linux
-rm ~/.config/DexReader/preferences.json
-```
+### I forgot my passphrase
 
-**Reapply settings:**
+Delete `gatekeeper.lock` from the app data folder. See [App Lock → Recovery](App-Lock#recovery).
 
-- Settings reset to defaults
-- Reconfigure as needed
+### I'm asked for the passphrase every time I open Settings
 
-### Theme not applying
-
-**Solutions:**
-
-1. Change theme again in Settings
-2. Restart DexReader
-3. Clear cache
-4. Reset preferences (as above)
+**Settings → Security → Require passphrase to access Settings** is switched on. Turn it off if you don't want that.
 
 ---
 
@@ -687,126 +306,42 @@ rm ~/.config/DexReader/preferences.json
 
 ### Update fails to install
 
-**Windows:**
+- **Windows:** close DexReader completely, then run the installer (as administrator if needed), or temporarily pause your antivirus
+- **macOS:** drag the new app into Applications and replace the old one
+- **Linux:** replace the AppImage, or reinstall the `.deb`
 
-- Close DexReader completely
-- Run installer as administrator
-- Disable antivirus temporarily
-- Install to same location
+### Update checks are noisy or failing
 
-**macOS:**
+Check **Settings → Advanced → Application Updates**. You can switch off the automatic check and update manually from the releases page.
 
-- Drag new app to Applications (replace old)
-- Allow "Replace" in dialog
-- Launch new version
+### What changed in this version?
 
-**Linux:**
-
-- Replace AppImage file
-- Or reinstall .deb package
-- Restart app
-
-### Features missing after update
-
-**Check version:**
-
-- Help → About DexReader
-- Verify version number matches release
-
-**Clear cache:**
-
-- Settings → Advanced → Clear Cache
-- Restart DexReader
-
-**Reinstall:**
-
-- Uninstall completely
-- Download fresh installer
-- Install again
-- Import library backup
+**Help → What's New…**. See [What's New](Changelog-Window).
 
 ---
 
 ## Getting Help
 
-### Reporting Issues
+### Find your logs
 
-**Before reporting:**
+- **Help → Open Logs Folder** opens them
+- **Settings → Advanced → Logging** sets how long they're kept (3, 7, 14 or 30 days), and can delete old logs or clear them all
 
-1. Check this troubleshooting guide
-2. Search existing GitHub Issues
-3. Try basic solutions (restart, clear cache)
-4. Reproduce the issue
+### Reporting an issue
 
-**When reporting on GitHub:**
+Use **Help → Report an Issue**, or open one on [GitHub](https://github.com/remichan97/DexReader/issues/new) and include:
 
-Include:
+- Your **DexReader version** (**Help → About DexReader…**)
+- Your **operating system** and version
+- What you did, what you expected, and what happened
+- Screenshots and relevant **log files**
 
-- **DexReader version:** Help → About
-- **Operating System:** Windows/macOS/Linux + version
-- **Description:** Clear explanation of issue
-- **Steps to reproduce:** Exact steps to trigger issue
-- **Expected behavior:** What should happen
-- **Actual behavior:** What actually happens
-- **Screenshots/logs:** If applicable
+### Last resort: a complete reset
 
-**Log locations:**
-
-- Windows: `%APPDATA%\DexReader\logs\`
-- macOS: `~/Library/Logs/DexReader/`
-- Linux: `~/.config/DexReader/logs/`
-
-### Emergency Recovery
-
-**Complete reset (last resort):**
-
-**1. Backup data:**
-
-- Export library (if possible)
-- Copy download folder
-- Note any custom settings
-
-**2. Uninstall DexReader**
-
-**3. Delete data directory:**
-
-```bash
-# Windows
-rmdir /s %APPDATA%\DexReader
-
-# macOS
-rm -rf ~/Library/Application\ Support/DexReader
-
-# Linux
-rm -rf ~/.config/DexReader
-```
-
-**4. Fresh install:**
-
-- Download latest version
-- Install normally
-- Import library backup
-- Reconfigure settings
+1. Export a `.dexreader` backup if you can, and copy your downloads folder somewhere safe
+2. Either use **Settings → Advanced → Danger Zone → Clear All Data** (deletes the library, progress and settings, then restarts), or uninstall DexReader and delete its `.dexreader` data folder and its app data folder
+3. Reinstall and import your backup
 
 ---
 
-## Still Need Help?
-
-1. **Search Documentation:**
-   - [User Guide](User-Guide)
-   - [FAQ](FAQ)
-   - Feature-specific guides
-
-2. **Check GitHub Issues:**
-   - [Open Issues](https://github.com/remichan97/DexReader/issues)
-   - Someone may have solved your problem
-
-3. **Ask the Community:**
-   - [GitHub Discussions](https://github.com/remichan97/DexReader/discussions)
-   - Friendly community support
-
-4. **Report a Bug:**
-   - [New Issue](https://github.com/remichan97/DexReader/issues/new)
-   - Follow issue template
-
-Remember to always backup your library before major troubleshooting steps!
+Ask the community in [GitHub Discussions](https://github.com/remichan97/DexReader/discussions).

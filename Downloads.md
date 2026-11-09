@@ -1,441 +1,137 @@
 # Downloads Guide
 
-Download manga chapters for offline reading in DexReader.
+Download chapters from MangaDex to read offline, with no internet needed.
 
 ## Overview
 
-DexReader allows you to download chapters from MangaDex to your local device for offline reading. Perfect for reading without internet or saving bandwidth.
+Downloaded chapters are saved to a folder on your computer and read straight from disk, so they load instantly and keep working when you're offline. Downloads run in a queue in the background, so you can keep browsing while they finish.
 
 ---
 
 ## Downloading Chapters
 
-### Single Chapter Download
+### One chapter
 
-**From Manga Detail Page:**
+1. Open the manga's page
+2. Click the **download button** on the chapter's row
+3. Depending on your [confirmation setting](#download-confirmation), a dialog may ask which **quality** to use
 
-1. Browse to manga detail page
-2. Find chapter in list
-3. Click **download icon** (⬇️) next to chapter
-4. Download begins immediately
+### Several chapters or a whole series
 
-**From Reader:**
+Click **Download All** on the manga's page. A confirmation dialog shows how many chapters are about to be queued. On a long series, Download All becomes available once the whole chapter list has finished loading (*"Download all is available once every chapter has loaded"*). Downloads follow reading order.
 
-1. While reading a chapter
-2. Click download icon in header
-3. Current chapter downloads
+Choose the **chapter language** in the chapter list first if you want a particular translation.
 
-### Multiple Chapter Download
+### Download status on a chapter
 
-**Select and Download:**
+The download button on each chapter shows its state in colour:
 
-1. Open manga detail page
-2. Enable **selection mode**
-3. Check boxes next to chapters
-4. Click **"Download Selected"** button
-5. All selected chapters download
+| State                   | Colour |
+| ----------------------- | ------ |
+| Queued or downloading   | Accent colour |
+| Downloaded              | Green  |
+| Failed                  | Red    |
 
-**Bulk Download:**
-
-- Hold `Shift` and click to select range
-- `Ctrl+A` to select all chapters
-- Useful for downloading entire volumes
-
-### Download Entire Manga
-
-**One-Click Download All:**
-
-1. Open manga detail page
-2. Click **"Download All"** button
-3. Confirm dialog appears
-4. All available chapters download sequentially
-
-**Filtering before Download:**
-
-- Use language filter to download specific translations
-- Exclude scanlation groups if needed
-- Download only specific chapter ranges
+Downloading needs an internet connection. While you're offline, Download All is disabled (*"You are offline. Please go online to download"*).
 
 ---
 
-## Download Management
+## The Downloads View
 
-### Downloads View
+Open **Downloads** (`Ctrl+3`). Everything is **grouped by manga**; click a group to expand it.
 
-Access the Downloads view to manage all downloads:
+**At the top:**
 
-**Location:** Click Downloads (⬇️) in sidebar
+- A summary of how many downloads are **Active**, **Queued**, **Completed** and **Failed**
+- **Search** your downloads
+- **Filter by status:** All Status, Active, Completed, Failed
+- **Sort by:** Most Recent, Largest First, Smallest First, A–Z, Z–A
+- **Open Folder:** opens your downloads folder in the file manager
+- **Hide Completed:** hides finished downloads from the list. **The files stay on disk** and remain readable
+- **Cancel All Queued** and **Retry All Failed** (the latter waits until current downloads have finished)
 
-**Features:**
+**On each chapter:**
 
-- Active downloads with progress bars
-- Completed downloads grouped by manga
-- Download queue management
-- Storage usage display
+- Click it to **read** it
+- **Cancel** an active or queued download
+- **Retry** or **Remove** a failed one. *Remove* just clears it from the list
+- **Remove** a completed one: you're asked whether to **Hide from View (Keep Files for Offline Reading)** or **Delete Forever (Cannot be Undone)**, and deleting asks one final time because it can't be undone
 
-### Download Queue
+Each group shows a **chapter count** and badges for **active** and **failed** chapters.
 
-**Parallel Downloads:**
-
-- Up to 3 simultaneous downloads (configurable)
-- Remaining chapters queued automatically
-- Queue processes in order
-
-**Priority Management:**
-
-1. Pause active downloads
-2. Reorder queue by dragging
-3. Resume downloads anytime
-
-### Download Progress
-
-**Progress Indicators:**
-
-- **Percentage** (e.g., 45%) - Download progress
-- **Page count** (e.g., 12/24) - Pages downloaded
-- **Speed** (e.g., 2.5 MB/s) - Current download speed
-- **Time remaining** (e.g., 30s) - Estimated completion
-
-**Monitoring:**
-
-- Real-time progress updates
-- Pause/resume individual downloads
-- Cancel downloads in progress
-
----
-
-## Storage Management
-
-### Viewing Storage Usage
-
-**Downloads View Dashboard:**
-
-- Total storage used
-- Storage per manga title
-- Number of downloaded chapters
-
-**Sort by Size:**
-
-1. Go to Downloads view
-2. Click "Size" column header
-3. Largest downloads appear first
-
-### Deleting Downloads
-
-**Single Chapter Deletion:**
-
-1. Find chapter in Downloads view
-2. Click **delete icon** (🗑️)
-3. Confirm deletion dialog
-4. Chapter files removed (soft delete)
-
-**Bulk Deletion:**
-
-1. Enable selection mode
-2. Select multiple chapters
-3. Click "Delete Selected"
-4. Confirm bulk deletion
-
-**Delete All for Manga:**
-
-1. Right-click manga title in Downloads
-2. Select "Delete All Chapters"
-3. Confirm deletion
-4. All chapters for that manga removed
-
-### Soft Delete System
-
-DexReader uses soft delete with confirmation:
-
-- Delete dialog appears before removal
-- Shows how much storage will be freed
-- Option to cancel before deletion
-- Permanent removal only after confirmation
+> There is no pause button or manual queue reordering. Downloads run in the order they were queued, and cancelling removes one from the queue.
 
 ---
 
 ## Download Settings
 
-### Parallel Downloads
+**Settings → Downloads:**
 
-Control simultaneous downloads:
+### Location
 
-**Configuration (Settings → Downloads):**
+Where chapters are saved. The default is `.dexreader/downloads` inside your home folder. Click **Browse…** to pick another folder, which must exist and not be a protected system folder. **Existing downloads stay in the old location**, so move them yourself if you want them in the new one.
 
-- 1 - 5 parallel downloads supported
-- Default: 3 simultaneous downloads
-- Higher = faster but more bandwidth usage
+> Choose a specific folder, not a whole drive: DexReader is only allowed to touch files inside its data folders and your chosen downloads folder, so picking something very broad widens that. Avoid a folder that is (or sits inside) a symbolic link or junction; DexReader refuses to use those.
 
-**Recommendations:**
+### Download confirmation
 
-- Fast connection: 5 parallel
-- Medium connection: 3 parallel
-- Slow connection: 1-2 parallel
+When should DexReader ask before downloading?
 
-### Download Location
+- **Always:** asks which quality before every download
+- **Batch Only:** asks only when downloading several chapters at once
+- **Never:** starts immediately, using your default quality
 
-**Default Location:**
+### Download quality
 
-- Windows: `%APPDATA%\DexReader\downloads`
-- macOS: `~/Library/Application Support/DexReader/downloads`
-- Linux: `~/.config/DexReader/downloads`
+The default quality for downloads (and the one preselected in the confirmation dialog):
 
-**Custom Location (Settings):**
+- **High Quality:** original images. Best fidelity, larger files
+- **Data Saver:** compressed images. Smaller files and faster downloads
 
-1. Go to Settings → Downloads
-2. Click "Change Download Location"
-3. Select folder
-4. Existing downloads remain in old location
+### Concurrent downloads
 
-### Image Quality
-
-Choose quality for downloads:
-
-| Quality | Description | Size |
-|---------|-------------|------|
-| **High** | Original resolution | Large |
-| **Medium** | Balanced quality | Medium |
-| **Low** | Compressed | Small |
-
-**Setting Quality:**
-
-1. Settings → Downloads
-2. Select "Download Quality"
-3. Choose preferred quality
-4. Applies to future downloads
+How many chapters download at the same time, **from 1 to 5** (default **3**). Higher is faster but uses more bandwidth. Choose 1 or 2 on a slow connection.
 
 ---
 
-## Download Status Badges
+## Managing Storage
 
-Manga cards show download status throughout the app.
+**Settings → Storage** shows a chart of how much disk space DexReader uses compared with other apps and free space, followed by a list of **downloaded manga with their sizes**. Sort by **Storage (Largest First)**, **Storage (Smallest First)** or title, tick the manga you no longer need, and click **Delete Selected**. You're shown what will be removed and how much space you'll regain, and must confirm.
 
-### Badge Types
-
-**📥 Downloaded**
-
-- Appears on manga cards in Library and Browse
-- Indicates at least one chapter downloaded
-- Click to view downloaded chapters
-
-**In Progress**
-
-- Shows during active downloads
-- Animated indicator
-- Click to view progress
+You can also delete a manga's downloads from its own page, or choose to delete them when you [remove it from your Library](Library-Management#removing-a-manga).
 
 ---
 
-## Offline Reading
+## Reading Downloaded Chapters
 
-Once downloaded, chapters can be read without internet.
-
-### Reading Downloaded Chapters
-
-**Automatic Detection:**
-
-1. Open any downloaded chapter
-2. DexReader automatically uses local files
-3. No internet required
-4. Instant page loading
-
-**Offline Indicator:**
-
-- Badge shows "Offline" in reader
-- No loading delays
-- Full reader functionality available
-
-### Filtering Downloaded Titles
-
-**In Library View:**
-
-1. Toggle "Include Downloaded Titles"
-2. ON: Shows all titles
-3. OFF: Hides titles with downloads
-4. Useful for planning downloads
-
-**Advanced Search:**
-
-```
-downloaded:true
-```
-
-Shows only manga with downloaded chapters.
-
----
-
-## Download Strategies
-
-### Commute Planning
-
-Download for travel:
-
-1. Identify ongoing manga in Library
-2. Check for new chapters
-3. Download all new chapters
-4. Read offline during commute
-
-### Binge Preparation
-
-Prepare for binge reading:
-
-1. Find completed manga (Browse → Status: Completed)
-2. Click "Download All"
-3. Wait for completion
-4. Read entire series offline
-
-### Bandwidth Management
-
-Save bandwidth with scheduling:
-
-1. Queue many chapters
-2. Set parallel downloads to 1-2
-3. Download during off-peak hours
-4. Pause if internet needed for other tasks
-
----
-
-## Download Notifications
-
-DexReader notifies you about download events:
-
-### Notification Types
-
-**Download Complete:**
-
-- Chapter finished downloading
-- Ready to read offline
-- Click to open chapter
-
-**Download Failed:**
-
-- Network error or API issue
-- Retry option available
-- Error details provided
-
-**Storage Warning:**
-
-- Low disk space detected
-- Suggests deleting old downloads
-- Shows storage usage
+Open a downloaded chapter from the manga's page, the Downloads view or History. The reader notes *"Reading from local storage"*. In your [Library](Library-Management), the **Include downloaded titles** toggle decides whether downloaded-only titles appear, and `downloaded:yes` finds titles with downloads.
 
 ---
 
 ## Troubleshooting
 
-### Download Fails
+### A download fails
 
-**Common Causes:**
+Common causes: you lost your connection, MangaDex is unavailable, the chapter was removed from MangaDex, or the disk is full. Click **Retry** (or **Retry All Failed**), check [MangaDex's status](https://status.mangadex.org/), and free some space under **Settings → Storage** if needed.
 
-- Internet connection lost
-- MangaDex API unavailable
-- Insufficient storage space
-- Chapter removed from MangaDex
+### A download seems stuck
 
-**Solutions:**
+- It may simply be *queued* behind other downloads (the limit is the **concurrent downloads** setting)
+- MangaDex limits how fast requests can be made, so large queues take a while
+- Cancel it and queue it again
 
-1. Check internet connection
-2. Retry download
-3. Check MangaDex status page
-4. Free up storage space
+### Downloads fail after changing the folder
 
-### Slow Downloads
+The folder may be on a drive that's unplugged, unwritable, or a symbolic link or junction. Pick a normal folder you can write to. If a saved folder disappears, DexReader falls back to the default location the next time it starts.
 
-**Possible Issues:**
+### Downloaded chapters have gone missing
 
-- Slow internet connection
-- Too many parallel downloads
-- MangaDex server congestion
-- ISP throttling
-
-**Solutions:**
-
-1. Reduce parallel downloads
-2. Download during off-peak hours
-3. Check internet speed
-4. Pause other bandwidth-heavy tasks
-
-### Missing Downloaded Chapters
-
-**Verification Steps:**
-
-1. Check Downloads view for chapter
-2. Verify download completed (100%)
-3. Check storage location
-4. Try re-downloading chapter
-
-### Storage Issues
-
-**Low Disk Space:**
-
-1. Go to Downloads view
-2. Sort by size
-3. Delete large/old downloads
-4. Free up storage elsewhere on device
-
-**Cannot Change Location:**
-
-- Ensure write permissions
-- Close app and retry
-- Check disk availability
-- Use default location
-
----
-
-## Best Practices
-
-### Regular Maintenance
-
-**Weekly:**
-
-- Review downloaded chapters
-- Delete chapters you've finished
-- Update download queue
-
-**Monthly:**
-
-- Check storage usage
-- Clean up old downloads
-- Verify download integrity
-
-### Organization Tips
-
-**Collections for Downloads:**
-
-- Create "Downloaded" collection
-- Mark manga with offline chapters
-- Easy tracking of offline content
-
-**Naming Conventions:**
-
-- DexReader uses manga title + chapter number
-- Organized in folders by title
-- Easy to locate manually if needed
-
----
-
-## Advanced Features
-
-### Download Automation (Future)
-
-Planned features:
-
-- Auto-download new chapters for favorites
-- Schedule downloads for specific times
-- Smart download based on reading pace
-
-### Compression Options (Future)
-
-Planned settings:
-
-- Additional compression levels
-- Trade-off between quality and size
-- Automatic cleanup of old downloads
+Check **Open Folder** in the Downloads view to confirm the files are there, that you haven't changed the download location, and that an antivirus program hasn't quarantined them. If the files are gone, remove the entries and download the chapters again.
 
 ---
 
 ## Next Steps
 
-- **[Reading Manga](Reading-Manga)** - Read your downloaded chapters
-- **[Library Management](Library-Management)** - Organize downloaded titles
-- **[User Guide](User-Guide)** - Explore other features
+- **[Reading Manga](Reading-Manga)**: read your downloaded chapters
+- **[Library Management](Library-Management)**: organise downloaded titles
+- **[User Guide](User-Guide)**: explore the rest of the app

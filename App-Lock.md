@@ -12,7 +12,6 @@ App Lock is a privacy feature that protects your DexReader library and reading h
 - [Managing Your Passphrase](#managing-your-passphrase)
 - [Security Features](#security-features)
 - [Recovery](#recovery)
-- [Technical Details](#technical-details)
 
 ---
 
@@ -23,7 +22,7 @@ App Lock is a privacy feature that protects your DexReader library and reading h
 When enabled, App Lock:
 
 - **Blocks app access** on startup until correct passphrase is entered
-- **Protects your library** - favorites, collections, reading history
+- **Protects your library** - favourites, collections, reading history
 - **Guards your downloads** - offline manga chapters
 - **Secures your settings** - preferences and configurations
 
@@ -42,8 +41,8 @@ For true security, use your operating system's encryption features (BitLocker, F
 
 ### Step 1: Open Settings
 
-1. Click the **gear icon** in the sidebar
-2. Navigate to the **Security** tab
+1. Open **Settings** (the gear in the sidebar, or `Ctrl+,`)
+2. Use **Jump to section** in the header to go to **Security**
 
 ### Step 2: Enable App Lock
 
@@ -80,6 +79,10 @@ Once enabled, you'll see:
 - Options to **Change Passphrase** or **Reset App Lock**
 
 The next time you launch DexReader, it will require your passphrase.
+
+### Optional: Require the passphrase for Settings
+
+Under **Security** there is also a **Require passphrase to access Settings** switch. When it's on, DexReader asks for your passphrase again every time you open Settings, even after you've unlocked the app. Handy on a shared computer where you walk away with DexReader still open. Turn it off to go back to unlocking only at startup.
 
 ---
 
@@ -148,6 +151,7 @@ To update your passphrase:
 - Must know your current passphrase
 - New passphrase must be 4-128 characters
 - New and confirmation must match
+- New passphrase must be different from the current one
 
 ### Disabling App Lock
 
@@ -162,14 +166,18 @@ To turn off App Lock entirely:
 
 ---
 
-### Data Protection
+## Security Features
 
 When App Lock is enabled:
 
-- App window title shows "DexReader is Locked"
-- No app functionality is accessible until authentication
-- Background services are not started until unlock
-- Reading progress is not recorded during lock screen
+- The unlock screen is shown first, and the window title reads "DexReader is Locked"
+- Nothing in the app is reachable until you authenticate
+- Your passphrase is stored only as a salted hash (bcrypt), never as plain text
+- Failed attempts are slowed by the exponential delay described above
+
+### Resetting settings or clearing data
+
+**Settings → Advanced → Danger Zone** has **Reset Settings** and **Clear All Data**. Both also reset App Lock, so you'd need to set it up again afterwards. Your library and reading progress are untouched by *Reset Settings*.
 
 ### Limitations
 
@@ -194,35 +202,24 @@ However, you can manually reset App Lock by deleting the lock file:
 
 > **⚠️ Warning**: This will disable App Lock entirely. Your library data is preserved, but you'll need to set up App Lock again with a new passphrase.
 
-**On Windows:**
+**Find the app data folder first.** `gatekeeper.lock` lives in DexReader's per-user app data folder, the same one that holds its log files. The easiest way to find it is to choose **Help → Open Logs Folder** (the menu bar is still available on the unlock screen), then go **up one level**. If you can't open the app, the usual locations are:
+
+- **Windows:** `%APPDATA%\DexReader` (type that into the Run dialog with `Win + R`)
+- **macOS:** `~/Library/Application Support/DexReader`
+- **Linux:** `~/.config/DexReader`
+
+(Some installs use a lower-case `dexreader` folder name; on Windows and macOS this makes no difference, but on Linux the case matters, so look at what is actually there.)
+
+Then:
 
 1. Close DexReader completely
-2. Press `Win + R` to open Run dialog
-3. Type `%APPDATA%\dexreader` and press Enter
-4. Find and delete the file named `gatekeeper.lock`
-5. Restart DexReader
-
-**On macOS:**
-
-1. Close DexReader completely
-2. Open Finder
-3. Press `Cmd + Shift + G` to open "Go to Folder"
-4. Type `~/Library/Application Support/dexreader` and press Enter
-5. Find and delete the file named `gatekeeper.lock`
-6. Restart DexReader
-
-**On Linux:**
-
-1. Close DexReader completely
-2. Open your file manager or terminal
-3. Navigate to `~/.config/dexreader`
-4. Find and delete the file named `gatekeeper.lock`
-5. Restart DexReader
+2. Delete the file named `gatekeeper.lock`
+3. Restart DexReader
 
 ### After Recovery
 
 - App Lock will be disabled
-- All your library data (favorites, collections, history, downloads) remains intact
+- All your library data (favourites, collections, history, downloads) remains intact
 - You can set up App Lock again with a new passphrase in Settings
 
 ---

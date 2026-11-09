@@ -1,431 +1,139 @@
 # Library Management Guide
 
-Organize and manage your personal manga collection in DexReader.
+Organise your favourites, group them into collections and find them again with a search syntax.
 
 ## Overview
 
-Your Library is your personal hub for all favorited manga. It provides tools to organize, search, and track your reading progress.
+Your **Library** (`Ctrl+2`) is the home for every manga you've favourited. It's stored locally, works offline for anything you've downloaded, and can be backed up from the **Library** menu (see [Import & Export](Import-and-Export)).
 
 ---
 
-## Adding Manga to Library
+## Adding Manga
 
-### Method 1: From Browse
+- **From a manga's page:** click the heart button (it reads **Add to Library**, then **In Library** once added)
+- **From a card:** hover over any manga card in Browse or the Library and click the heart in the overlay
+- **From a backup:** import a DexReader or Mihon/Tachiyomi backup. See [Import & Export](Import-and-Export)
 
-1. Search for manga in Browse view
-2. Click on manga card to open detail page
-3. Click the **heart icon** (♥) in the header
-4. Manga is added to your Library
+A filled heart means the manga is in your Library.
 
-### Method 2: From Manga Detail
+## The Library Grid
 
-When viewing any manga detail page:
+Each card shows the cover, title, status and a **progress bar with chapters read out of the total** (for example *"12 / 48 chapters"*). Small badges show whether a title is downloaded and available offline.
 
-- Click **heart icon** to add/remove from favorites
-- Icon fills when added (♥)
-- Icon outlined when not favorited (♡)
+Hover over a card to reveal its actions:
 
----
+- **Heart:** remove it from your Library (or add it back)
+- **Collection button:** add it to a collection. It appears once the manga is in your Library *and* you have at least one collection
 
-## Library Views
+### Removing a manga
 
-### Favorites
+Removing a manga asks you to confirm first:
 
-Main collection of all bookmarked manga:
-
-- Grid layout with manga cards
-- Shows cover art, title, and metadata
-- Status badges (downloaded, favorite)
-- Latest chapter info
-
-### Collections
-
-Organize manga into custom groups:
-
-**Creating Collections:**
-
-1. Click "Create Collection" button
-2. Enter collection name
-3. Optionally add description
-4. Click "Create"
-
-**Adding Manga to Collections:**
-
-1. Open manga detail page
-2. Click "Add to Collection" button
-3. Select one or more collections
-4. Click "Save"
-
-**Use Case Examples:**
-
-- "Currently Reading"
-- "Want to Read"
-- "Completed"
-- "On Hold"
-- "Re-read Later"
-- Genre-specific (e.g., "Isekai", "Romance")
+- **With no downloads:** *Remove* or *Cancel*
+- **With downloaded chapters,** you choose between:
+  - **Remove from library (keep downloads):** the manga leaves your Library, and its downloaded chapters remain readable from the Downloads view
+  - **Remove everything:** removes the manga *and* deletes its downloaded files, with one more *"Are you absolutely certain?"* confirmation, because deleting files can't be undone
 
 ---
 
-## Advanced Search Syntax
+## Collections
 
-Library includes powerful search capabilities with special filter syntax.
+Collections group your manga however you like. A manga can be in several collections at once.
 
-### Basic Usage
+### Creating a collection
 
-Type in the search bar using this format:
+1. Click the **Collection** button in the Library header
+2. Enter a **Collection Name** (required) and, optionally, a description
+3. Click **Create**
 
-```
-[query] filter1:value1 filter2:value2
-```
+Collections appear as **tabs** above the grid, after the **All** tab.
 
-### Available Filters
+### Adding manga to a collection
 
-#### Status Filter
+Hover over a favourited manga's card and click the collection button, then choose one or more collections in the dialog. You can also create a new collection from that dialog.
 
-```
-status:reading
-status:completed
-status:on-hold
-status:dropped
-status:plan-to-read
-```
+### Editing or deleting a collection
 
-**Example:**
+Each collection tab has a **"more"** button (it appears when you hover over the tab, or focus it with the keyboard) with **Edit Collection** and **Delete Collection**. Deleting asks for confirmation. It removes the collection only, never the manga in it.
 
-```
-status:reading
-```
+### Ideas
 
-Shows only manga you're currently reading.
-
-#### Tag Filter
-
-```
-tag:action
-tag:romance
-tag:isekai
-```
-
-**Multiple Tags:**
-
-```
-tag:action tag:fantasy
-```
-
-#### Author Filter
-
-```
-author:"Oda Eiichiro"
-author:Isayama
-```
-
-Use quotes for multi-word names:
-
-```
-author:"Koyoharu Gotouge"
-```
-
-#### Artist Filter
-
-```
-artist:"Takeshi Obata"
-```
-
-Same quoting rules as author.
-
-#### Year Filter
-
-**Specific year:**
-
-```
-year:2023
-```
-
-**Year range:**
-
-```
-year:2020-2023
-```
-
-#### Downloaded Filter
-
-```
-downloaded:true   # Has downloaded chapters
-downloaded:false  # No downloaded chapters
-```
-
-### Combining Filters
-
-Combine multiple filters for precise searches:
-
-**Example 1: Current Ongoing Reads**
-
-```
-status:reading downloaded:true
-```
-
-**Example 2: Action from 2020s**
-
-```
-tag:action year:2020-2024
-```
-
-**Example 3: Specific Author's Works**
-
-```
-author:"Hajime Isayama" status:completed
-```
-
-**Example 4: Downloaded Romance**
-
-```
-tag:romance downloaded:true
-```
-
-### Filter Operators
-
-**Exact match (default):**
-
-```
-status:reading
-```
-
-**Partial text match:**
-
-```
-title:"one piece"
-```
-
-**Combine with free text:**
-
-```
-naruto status:reading
-```
-
-Matches title "naruto" AND status "reading"
+- By state: *Currently Reading*, *Want to Read*, *Completed*, *On Hold*
+- By genre: *Isekai*, *Romance*, *Slice of Life*
+- By occasion: *Weekly Reads*, *Re-read Later*
 
 ---
 
-## Sorting Options
+## Searching the Library
 
-Sort your library by:
+Type in the search bar at the top of the Library. Plain text matches **title, author and artist**. Add filters of the form `filter:value` (the same kind of syntax you may know from GitHub or Discord search):
 
-- **Title (A-Z)** - Alphabetical order
-- **Recently Added** - Latest favorites first
-- **Last Read** - Most recently read first
-- **Update Date** - Latest updated manga first
+| Filter        | What it matches                                 | Example               |
+| ------------- | ----------------------------------------------- | --------------------- |
+| `status:`     | Publication status: `ongoing`, `completed`, `hiatus` or `cancelled` | `status:ongoing` |
+| `tag:`        | A tag the manga has (partial match)             | `tag:romance`         |
+| `author:`     | Author name (partial match)                     | `author:Oda`          |
+| `artist:`     | Artist name (partial match)                     | `artist:Inoue`        |
+| `year:`       | Publication year, optionally `>` or `<`         | `year:2024`, `year:>2020`, `year:<2019` |
+| `downloaded:` | Whether you have downloaded chapters            | `downloaded:yes` or `downloaded:no` |
 
-Click column headers to change sort direction (ascending/descending).
+Good to know:
 
----
+- **Combine them freely**, with free text too: `one piece status:ongoing author:Oda`
+- **Use quotes for values with spaces:** `author:"Koyoharu Gotouge"`
+- Matching is **case-insensitive**
+- `year:` takes a four-digit year, optionally with `>` or `<`. There are no year ranges, and only one `year:` filter applies per search
+- `status:` is the *publication* status of the series. DexReader doesn't track a personal "reading / plan to read" status; use [collections](#collections) for that
+- An unknown filter name is treated as plain text
+- Active filters are listed beneath the search bar, and the **search syntax help** button shows examples
 
-## Library Actions
+### Include Downloaded Titles
 
-### Bulk Operations
+A toggle decides whether titles you've **downloaded but not favourited** appear in the Library:
 
-Select multiple manga to:
+- **On:** your favourites *plus* downloaded titles. Downloaded-only titles are marked *"Downloaded (not in library)"*
+- **Off:** favourites only
 
-- Add to collection
-- Remove from library
-- Mark as read/unread
-- Download all chapters
+DexReader remembers your choice.
 
-**How to Select:**
+### While offline
 
-1. Enable selection mode
-2. Check boxes on manga cards
-3. Choose action from toolbar
-4. Confirm operation
-
-### Individual Actions
-
-Right-click any manga card for quick actions:
-
-- View details
-- Mark as read
-- Add to collection
-- Remove from library
-- Check for updates
-- Download chapters
+When you're offline (by choice or because there's no internet), the Library shows **downloaded titles only**, since those are the only ones you can read. The empty state *"No downloaded manga. Go online to download manga for offline reading."* means nothing is downloaded yet.
 
 ---
 
-## Checking for Updates
+## Reading Progress
 
-Find new chapters for your favorites:
-
-### Manual Check
-
-1. Click **"Check for Updates"** button in Library
-2. DexReader queries MangaDex for all favorites
-3. Wait for scan to complete
-4. New chapters highlighted with badge
-
-### Automatic Check (Optional)
-
-Enable in Settings:
-
-1. Go to Settings → General
-2. Toggle "Check for updates on startup"
-3. Updates checked every time you launch DexReader
-
-### Update Notifications
-
-- Badge shows number of new chapters
-- Manga cards with updates highlighted
-- Click to view new chapters
+Progress is saved automatically as you read and shown on each card. Your reading activity is listed day by day in **History** (`Ctrl+4`). Both are paused while you're in [Incognito](User-Guide#incognito-and-offline-modes).
 
 ---
 
-## Include Downloaded Titles Toggle
+## Backups
 
-Filter your library view:
-
-**Toggle ON (default):**
-
-- Shows all favorited manga
-- Includes titles with downloaded chapters
-
-**Toggle OFF:**
-
-- Hides manga with downloaded chapters
-- Shows only titles without offline chapters
-- Useful for seeing what needs downloading
-
-**Use Case:**
-
-- Planning offline reading
-- Managing storage space
-- Focusing on streaming-only titles
-
----
-
-## Reading Status Tracking
-
-Track your progress for each manga:
-
-### Status Options
-
-- **Reading** - Currently reading
-- **Completed** - Finished reading
-- **On Hold** - Paused temporarily
-- **Dropped** - Stopped reading
-- **Plan to Read** - Bookmarked for later
-
-### Setting Status
-
-1. Open manga detail page
-2. Click status dropdown
-3. Select desired status
-4. Auto-saves
-
-### Status Benefits
-
-- Organize library by reading state
-- Filter with advanced search syntax
-- Track overall progress
-- Export reading data
-
----
-
-## Library Statistics
-
-View stats about your collection:
-
-- Total manga in library
-- Reading vs. completed counts
-- Total chapters read
-- Reading time (estimated)
-
-Access via Library → Statistics
-
----
-
-## Organizing Tips
-
-### Best Practices
-
-**Use Collections for States:**
-
-```
-- Currently Reading
-- Completed
-- Plan to Read
-- On Hold
-- Dropped
-```
-
-**Use Collections for Genres:**
-
-```
-- Action & Adventure
-- Romance & Drama
-- Comedy & Slice of Life
-- Horror & Thriller
-```
-
-**Use Collections for Scheduling:**
-
-```
-- Daily Reads
-- Weekly Follows
-- Monthly Check-ins
-```
-
-### Maintenance
-
-**Weekly:**
-
-- Check for new chapter updates
-- Update reading statuses
-- Move finished manga to "Completed"
-
-**Monthly:**
-
-- Clean up "On Hold" collection
-- Remove dropped manga from favorites
-- Review "Plan to Read" list
-
----
-
-## Import/Export
-
-Transfer your library data:
-
-- **Import from Mihon/Tachiyomi** - Transfer Android library
-- **Export to DexReader format** - Backup your data
-- **Export to Tachiyomi format** - Cross-platform compatibility
-
-See **[Import & Export](Import-and-Export)** for detailed instructions.
+Export and import your whole Library from the **Library** menu. It takes a minute and is the best insurance against a lost disk or a mistake. See **[Import & Export](Import-and-Export)**.
 
 ---
 
 ## Troubleshooting
 
-### Manga Not Appearing in Library
+### A manga isn't in my Library
 
-- Verify heart icon is filled (favorited)
-- Check if filters are hiding it
-- Try refreshing the view
+- Check its heart is filled on its page
+- Clear the search box and any filters. Active filters are listed under the search bar
+- If you're offline, only downloaded titles are shown
+- Check the **Include downloaded titles** toggle isn't hiding what you expect
 
-### Search Not Finding Manga
+### My search finds nothing
 
-- Check filter syntax spelling
-- Verify manga has matching metadata
-- Try simpler search terms
-
-### Updates Not Showing
-
-- Manually trigger update check
-- Verify internet connection
-- Check MangaDex API status
+- Check the syntax: `status:ongoing`, not `status = ongoing` or `status: ongoing`
+- Separate filters with spaces, not commas
+- Use `status:` values from the list above (`reading` or `plan-to-read` aren't statuses)
 
 ---
 
 ## Next Steps
 
-- **[Browse & Search](Browse-and-Search)** - Find more manga to add
-- **[Reading Manga](Reading-Manga)** - Start reading your library
-- **[Downloads](Downloads)** - Download for offline reading
-- **[Import & Export](Import-and-Export)** - Backup or transfer library
+- **[Browse & Search](Browse-and-Search)**: find more manga
+- **[Reading Manga](Reading-Manga)**: open a chapter
+- **[Downloads](Downloads)**: read offline
+- **[Import & Export](Import-and-Export)**: back up or transfer your Library

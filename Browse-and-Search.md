@@ -1,262 +1,131 @@
 # Browse & Search Guide
 
-Master DexReader's search capabilities to discover manga from MangaDex's extensive catalog.
+Find manga on MangaDex with DexReader's search, filters and saved presets.
+
+> Browse and search need an internet connection. When you're offline, Browse shows a message and a shortcut to your Library, where downloaded manga remain available.
 
 ## Search Basics
 
-### Simple Text Search
+Type a title into the search bar at the top of **Browse** (`Ctrl+1`):
 
-Type any manga title in the search bar:
+- Results appear shortly after you stop typing, with no need to press Enter
+- More results load automatically as you scroll to the bottom (*"No more results to load"* means you've reached the end)
+- Clear the search with the **X** button, or press `Esc` while the search bar is focused
+- `Ctrl+F` jumps to the search bar
 
-- Results appear as you type
-- Matches title in any language
-- Case-insensitive
-
-**Examples:**
-
-- "one piece"
-- "attack on titan"
-- "僕のヒーローアカデミア"
-
-### Clearing Search
-
-- Click the **X** button in search bar
-- Or delete all text manually
-- Results return to default listing (latest updates)
+Click any manga card to open its [detail page](User-Guide#manga-detail-page). The heart on a card adds it to your Library.
 
 ---
 
-## Advanced Filters
+## Filters
 
-Combine multiple filters to narrow down results.
+Click **Filters** to open the filter dialog. Nothing changes in your results until you click **Apply Filters**: picking a preset, choosing *No Preset* or clicking **Clear Filters** only updates the dialog.
 
-### Tags Filter
+The buttons at the bottom of the dialog are **Clear Filters**, **Save Preset** and **Apply Filters**. When filters are active, a badge shows how many (for example *"3 filters active"*), with **Edit Filters** and **Reset to Default** beside your results.
 
-MangaDex has extensive genre and theme tagging:
+### Content Rating
 
-**Popular Tags:**
+| Rating         | What it covers                       |
+| -------------- | ------------------------------------ |
+| **Safe**       | All ages                             |
+| **Suggestive** | Mild fan service and innuendo        |
+| **Erotica**    | Sexual content                       |
+| **Pornographic** | Explicit adult content             |
 
-- Action, Adventure, Comedy, Drama, Fantasy
-- Romance, Sci-Fi, Slice of Life, Sports
-- Isekai, Shounen, Shoujo, Seinen, Josei
+You can select several to widen the results.
 
-**Filtering Logic:**
+### Status
 
-- **Include tag** - Must have this tag
-- **Exclude tag** - Must NOT have this tag
-- **AND mode** - Matches ALL included tags
-- **OR mode** - Matches ANY included tag
+**All**, **Ongoing**, **Completed**, **Hiatus** or **Cancelled**.
 
-**How to Apply:**
+### Demographic
 
-1. Click "Filter by Tags"
-2. Select tags to include/exclude
-3. Choose AND/OR logic
-4. Apply to search
+**All**, **Shounen**, **Shoujo**, **Seinen**, **Josei** or **None**.
 
-### Content Rating Filter
+### Sort By, Order and Per Page
 
-Control what content types appear:
+- **Sort By:** Relevance, Latest Update, Recently Added, Most Follows, Highest Rated, Title or Year
+- **Order:** Descending or Ascending
+- **Per Page:** how many results load at a time
 
-| Rating | Description |
-|--------|-------------|
-| **Safe** | All ages, no questionable content |
-| **Suggestive** | Mild fan service, innuendo |
-| **Erotica** | Explicit sexual content |
-| **Pornographic** | Extreme adult content |
+### Advanced Filters (Tags & Languages)
 
-**Multiple ratings** can be selected to broaden results.
+Expand **Advanced Filters** for:
 
-### Status Filter
+- **Include Tags** and **Exclude Tags:** two searchable pickers. Start typing to find a tag, pick as many as you like, and each shows as a chip. A tag chosen in one picker is disabled in the other
+- **Include Tags Mode:** **Match ALL tags (AND)** or **Match ANY tag (OR)**
+- **Languages:** limit results to titles available in particular languages. The default, *"Any language (uses your Settings)"*, follows the content languages you chose under **Settings → Language**
 
-Filter by publication status:
-
-- **Ongoing** - Currently publishing new chapters
-- **Completed** - Series finished, all chapters available
-- **Hiatus** - Temporarily paused by author/publisher
-- **Cancelled** - Discontinued, may be incomplete
-
-**Use Case Examples:**
-
-- Want complete story? → Select "Completed"
-- Want regular updates? → Select "Ongoing"
-- Binge reading? → Select "Completed" only
-
-### Demographic Filter
-
-Target audience classification:
-
-- **Shounen** - Young male audience (action-focused)
-- **Shoujo** - Young female audience (romance-focused)
-- **Seinen** - Adult male audience (mature themes)
-- **Josei** - Adult female audience (realistic romance)
+> **Languages and presets:** the Languages filter genuinely filters results. Presets saved before `1.16.0` stored an English-only language by default, so such a preset will search English only. Open the preset, clear the language and save it again to use your Settings languages instead.
 
 ---
 
 ## Search Presets
 
-Save your frequently used search configurations for quick access.
+A preset stores a complete set of filters (and the search text) so you can reuse it.
 
-### Creating a Preset
+### Saving one
 
-1. Configure your ideal search:
-   - Enter search query (optional)
-   - Apply desired filters (tags, rating, status)
-2. Click **"Save Preset"** button
-3. Enter a preset name (up to 50 characters)
-4. Click **"Save"**
+1. Set up the search and filters you want
+2. Click **Save Preset**
+3. Give it a name (up to 50 characters)
+4. Optionally tick **Set as default**
+5. Click **Save**
 
-**Preset Storage:**
+The dialog previews what will be saved: query, content ratings, status, demographic, included and excluded tags, languages, sort and results per page.
 
-- Presets are saved to local database
-- Persist across app restarts
-- No limit on number of presets
+### Using and managing them
 
-### Using Presets
+- **Load:** choose a preset from the preset dropdown, then click **Apply Filters** to search with it
+- **No Preset:** resets the dialog to the default filters
+- **Delete:** use the delete button beside a preset and confirm. Your current search stays active
+- Presets are stored in your local database and survive restarts. There's no limit on how many you keep
 
-**Loading a Preset:**
-
-1. Click the presets dropdown
-2. Select your saved preset
-3. Search automatically updates with saved configuration
-
-**Setting a Default:**
-
-1. Load your preferred preset
-2. Click the star icon (⭐) to set as default
-3. This preset auto-applies on app startup
-
-### Managing Presets
-
-**Deleting Presets:**
-
-1. Click presets dropdown
-2. Click delete icon (🗑️) next to preset name
-3. Confirm deletion
-
-**Preset Naming Tips:**
-
-- Use descriptive names: "Action Shounen - Completed"
-- Include key filters: "Romance + Drama (Ongoing)"
-- Keep short but clear
-
-### Preset Use Cases
-
-**Example Presets:**
-
-1. **"Weekly Reads"**
-   - Status: Ongoing
-   - Tags: Action, Adventure
-   - Rating: Safe + Suggestive
-   - *Use: Find new chapters of ongoing series*
-
-2. **"Binge Complete"**
-   - Status: Completed
-   - Tags: Fantasy, Isekai
-   - Rating: Safe
-   - *Use: Find finished series to read fully*
-
-3. **"Romance Collection"**
-   - Tags: Romance + Comedy
-   - Status: Ongoing
-   - Demographic: Shoujo
-   - *Use: Discover new romantic comedies*
+Handy preset ideas: *"Ongoing Action"*, *"Completed Romance (Safe)"*, *"Seinen, most followed"*.
 
 ---
 
-## Search Tips & Tricks
+## Finding Things
 
-### Finding Similar Manga
+### Similar manga
 
-1. Open any manga detail page
-2. Note the tags it has
-3. Use those tags in Browse search
-4. Similar titles will appear
+Open a manga's page, click one of its **tags** to search Browse by that tag, and add more filters from there.
 
-### Discovering Hidden Gems
+### Everything by one creator
 
-Try these strategies:
+On a manga's page, click an **author** or **artist** name (or the *View all works by…* link) to see all of their work.
 
-- **Exclude popular tags** to find niche content
-- **Filter by "Completed"** for overlooked finished series
-- **Use multiple specific tags** (e.g., "Time Travel" + "Historical")
+### Too many results
 
-### Handling Too Many Results
+Add tags, set the status to **Completed** or **Ongoing**, narrow the content rating, or choose a different **Sort By**.
 
-If search returns overwhelming results:
+### Too few results
 
-1. Add more specific tags
-2. Set status filter to "Completed" only
-3. Increase content rating restrictions
-4. Add author/artist name in title search
-
-### Handling Too Few Results
-
-If search returns no results:
-
-1. Remove some tag filters
-2. Broaden content rating selection
-3. Check spelling of search terms
-4. Try English vs. native language title
-
----
-
-## Filter Combinations
-
-Powerful combinations for specific needs:
-
-### "Weekend Binge"
-
-```
-Status: Completed
-Tags: Action + Adventure (AND mode)
-Rating: Safe + Suggestive
-```
-
-### "Ongoing Favorites"
-
-```
-Status: Ongoing
-Tags: Multiple genres (OR mode)
-Add to Favorites after finding
-```
-
-### "Mature Reading"
-
-```
-Status: Any
-Demographic: Seinen
-Rating: Suggestive + Erotica
-Tags: Drama + Psychological
-```
+Remove tags (or switch *Match ALL* to *Match ANY*), widen the content rating, or clear the **Languages** filter.
 
 ---
 
 ## Troubleshooting
 
-### Search Not Working
+### Search isn't working
 
-- Check internet connection (requires MangaDex access)
-- Verify MangaDex API status
-- Clear search filters and try again
+- Check your internet connection and that you haven't chosen **Go Offline** in the File menu
+- Check [MangaDex's status](https://status.mangadex.org/)
+- Click **Clear Filters** and try again
+- If you see *"Couldn't load manga"*, use **Show technical details** to see what went wrong, and report it if it persists
 
-### No Results Found
+### No results
 
-- Try different search terms
-- Remove restrictive filters
-- Check for typos in title
-- Try English vs. original title
+Check for typos, remove restrictive filters, and try the title in English or in its original language.
 
-### Preset Not Loading
+### My preset only finds English titles
 
-- Verify preset still exists (check dropdown)
-- Try deleting and recreating preset
-- Check for database errors in Settings
+See the note under [Advanced Filters](#advanced-filters-tags--languages): clear its language and save it again.
 
 ---
 
 ## Next Steps
 
-- **[Library Management](Library-Management)** - Organize your discoveries
-- **[Reading Manga](Reading-Manga)** - Start reading your finds
-- **[Downloads](Downloads)** - Save favorites for offline reading
+- **[Library Management](Library-Management)**: organise what you find
+- **[Reading Manga](Reading-Manga)**: start reading
+- **[Downloads](Downloads)**: save chapters for offline reading

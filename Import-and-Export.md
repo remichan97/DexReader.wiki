@@ -1,446 +1,200 @@
 # Import & Export Guide
 
-Transfer your manga library between DexReader and other manga reader applications.
+Back up your library, move it to another computer, or bring it over from Mihon/Tachiyomi.
+
+> **Heads-up: exporting to the Tachiyomi format (`.tachibk`) is deprecated.** DexReader `1.17.0` is the **last release that can export it**, and the next release removes the exporter. Importing `.tachibk` files is **not** affected, and DexReader's own backup format (`.dexreader`) stays fully supported. If you need a Tachiyomi-format backup, [export it now](#export-to-tachiyomi-format-deprecated). See [Why is the Tachiyomi export going away?](#why-is-the-tachiyomi-export-going-away) for the background.
 
 ## Overview
 
-DexReader supports importing and exporting library data for:
+Everything lives in the **Library** menu of the menu bar, and works from every view, including the Reader:
 
-- **Backup and restoration** - Save your library for future restoration
-- **Cross-platform compatibility** - Transfer to/from Mihon, Tachiyomi, and other readers
-- **Device migration** - Move your library to a new device
+| Menu item                                           | Shortcut       | What it does                                         |
+| --------------------------------------------------- | -------------- | ---------------------------------------------------- |
+| **Library → Import Library → From DexReader Backup…**    | none           | Merge a `.dexreader` backup into your library        |
+| **Library → Import Library → From Mihon/Tachiyomi Backup…** | none        | Import a `.tachibk` / `.proto.gz` backup             |
+| **Library → Export Library → To DexReader Backup…** | `Ctrl+Shift+E` | Save your library as a `.dexreader` backup           |
+| **Library → Export Library → To Tachiyomi Format (.tachibk)…** | none | Save a Tachiyomi-format backup (**deprecated**)      |
 
----
+Only one import or export can run at a time. If you start a second one while the first is still open, DexReader shows a "Backup already in progress" message; finish or close the first one and try again.
+
+> On macOS, `Ctrl` in shortcuts is `Cmd`.
 
 ## Supported Formats
 
-### DexReader Native Format
+| Format            | Extension                 | Import | Export                  |
+| ----------------- | ------------------------- | ------ | ----------------------- |
+| DexReader         | `.dexreader`              | ✅     | ✅                      |
+| Tachiyomi / Mihon | `.tachibk` or `.proto.gz` | ✅     | ⚠️ Deprecated (see above) |
 
-**File Extension:** `.dexreader-backup`
-
-**Contains:**
-
-- All favorited manga
-- Reading progress and history
-- Collections and organization
-- User preferences
-- Download metadata (not actual files)
-
-**Use Case:** Full backup and restoration within DexReader
-
-### Tachiyomi/Mihon Format
-
-**File Extension:** `.tachibk` or `.proto.gz`
-
-**Contains:**
-
-- Manga library entries
-- Reading progress
-- Categories (maps to DexReader collections)
-- Basic metadata
-
-**Use Case:** Migration between DexReader and Tachiyomi/Mihon apps
+Both are compressed files. Neither can be opened in a text editor.
 
 ---
 
-## Exporting Your Library
+## DexReader Backups
 
-### Export to DexReader Format
+### Exporting
 
-Create a complete backup of your library:
+1. Choose **Library → Export Library → To DexReader Backup…** (or press `Ctrl+Shift+E`).
+2. Pick where to save the file. The suggested name is `dexreader-backup.dexreader`.
+3. In the **Export DexReader Backup** window, choose what to include, then click **Export**.
 
-1. Go to **Settings** → **Data Management**
-2. Click **"Export Library"**
-3. Select **"DexReader Format"**
-4. Choose save location
-5. Click **"Export"**
+| Option               | Included                                                        |
+| -------------------- | --------------------------------------------------------------- |
+| **Library**          | Always included: manga metadata, cover URLs, chapters, tags, authors |
+| **Collections**      | Your collections and which manga belong to them                 |
+| **Reading Progress** | Chapter progress and last-read timestamps                       |
+| **Reader Settings**  | Per-manga reading mode and display preferences                  |
 
-**File Output:** `dexreader-backup-YYYY-MM-DD.dexreader-backup`
+**Not included:**
 
-**What's Included:**
+- ❌ App settings (theme, language, download folder and so on). These are stored separately
+- ❌ The downloaded chapter files themselves. Re-download them on the new device
+- ❌ Your App Lock passphrase
 
-- ✅ All favorited manga
-- ✅ Reading progress (chapters read, last page)
-- ✅ Collections and categories
-- ✅ Reading history
-- ✅ User settings and preferences
-- ✅ Download metadata (which chapters were downloaded)
-- ❌ Actual downloaded chapter files (not included)
+### Importing
 
-### Export to Tachiyomi/Mihon Format
+1. Choose **Library → Import Library → From DexReader Backup…**.
+2. Select a `.dexreader` file.
+3. The **Import DexReader Backup** window lists what the file contains. Click **Start Import**.
+4. A progress window shows `Importing N of M`. You can click **Cancel Import** at any point.
+5. When it finishes, a result window shows how many titles were **Imported**, **Skipped** and **Failed**, with the error details for anything that failed.
 
-Create a backup compatible with other manga readers:
+**How the import behaves.** It is always a **merge**, never a replace:
 
-1. Go to **Settings** → **Data Management**
-2. Click **"Export Library"**
-3. Select **"Tachiyomi/Mihon Format"**
-4. Choose save location
-5. Click **"Export"**
+- Manga already in your library are updated, not duplicated
+- Collections are merged with the ones you already have
+- Your current per-manga reader settings take priority over the imported ones
+- Nothing in your existing library is deleted
 
-**File Output:** `tachiyomi-backup-YYYY-MM-DD.tachibk`
+Want a clean slate before importing? Use **Settings → Advanced → Danger Zone → Clear All Data** first (this erases everything, so export a backup beforehand), or roll back with a [Restore Point](Troubleshooting#restore-points).
 
-**What's Included:**
-
-- ✅ Manga library entries (with MangaDex IDs)
-- ✅ Reading progress
-- ✅ Categories (DexReader collections → Tachiyomi categories)
-- ✅ Basic metadata
-- ⚠️ Limited to Tachiyomi-compatible features
-
-**Limitations:**
-
-- Some DexReader-specific features may not transfer
-- Download data not included
-- Reading history may have limited detail
+After an import, the Library, collections, reading progress and History refresh automatically.
 
 ---
 
-## Importing Library Data
+## Mihon / Tachiyomi Import
 
-### Import from DexReader Backup
+DexReader reads backups made by Tachiyomi, Mihon and forks that use the same format.
 
-Restore a previous DexReader backup:
+### Making the backup
 
-1. Go to **Settings** → **Data Management**
-2. Click **"Import Library"**
-3. Select **"DexReader Format"**
-4. Choose backup file (`.dexreader-backup`)
-5. Review import summary
-6. Click **"Import"**
+Create a backup from the backup settings of Tachiyomi/Mihon (the exact menu names vary by app version), and copy the resulting file to your computer.
 
-**Import Options:**
+### Importing it
 
-- **Merge** - Add to existing library (duplicates skipped)
-- **Replace** - Clear existing and import (⚠️ destructive)
+1. Choose **Library → Import Library → From Mihon/Tachiyomi Backup…**.
+2. Select the backup (`.tachibk` or `.proto.gz`).
+3. Wait for the import to finish and read the result window.
 
-**What Happens:**
+### What gets imported
 
-- All manga added to library
-- Reading progress restored
-- Collections recreated
-- Settings applied (optional)
-- Download metadata restored (files must be re-downloaded)
+- ✅ Your **favourited** entries from the **English MangaDex** source
+- ✅ **Categories**, which become DexReader collections
+- ✅ **Reading progress and history**, including read dates
+- ❌ Tracking data (AniList, MyAnimeList and so on)
+- ❌ Anything else Mihon stores that DexReader has no use for (extension lists, preferences and so on). It is ignored, so extra data from newer Mihon versions can't make an import fail
 
-### Import from Tachiyomi/Mihon
+Both compressed and uncompressed backups are accepted. **JSON backups are not supported.**
 
-Migrate from Tachiyomi or Mihon:
+### Titles from other languages and other sources
 
-1. Export library from Tachiyomi/Mihon app
-   - Tap hamburger menu → Settings → Backup
-   - Create backup file
-   - Transfer file to computer
-2. In DexReader: Settings → Data Management
-3. Click **"Import Library"**
-4. Select **"Tachiyomi/Mihon Format"**
-5. Choose backup file (`.tachibk` or `.proto.gz`)
-6. Review compatibility report
-7. Click **"Import"**
+- **MangaDex titles from other-language sources** (for example a Spanish or Portuguese MangaDex source) are left out of the main import. The result window lists them with a checkbox each. Tick the ones you want and click **Add selected**. DexReader reads the same backup file again, so **keep the file where it is until you've finished**.
+- **Entries from other sources** (non-MangaDex) can't be imported. The result window shows how many were ignored.
 
-**Compatibility Notes:**
+### If the import can't read the file
 
-- Only MangaDex manga are imported
-- Manga from other sources skipped (with list)
-- Categories become DexReader collections
-- Reading progress transferred
-- Tracking data not imported
+DexReader tells you what's wrong rather than showing a generic error:
 
-**Post-Import Steps:**
+| Message                                                              | Meaning / what to do                                                  |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| *JSON backups aren't supported. Use a .tachibk or .proto.gz backup.* | You picked a JSON export. Create a normal backup in Mihon/Tachiyomi   |
+| *The backup file is empty.*                                          | The file has no content. Create the backup again                      |
+| *This file isn't a valid Tachiyomi/Mihon backup, or it is damaged.*  | Wrong file, or it was corrupted in transfer. Copy it again            |
+| *The backup file has been moved or deleted. Import it again from the menu.* | The file went missing while you were adding other-language titles |
 
-1. Verify manga in Library view
-2. Check reading progress accuracy
-3. Review and organize collections
-4. Re-download chapters if needed
+### Dates look wrong (very distant years in History)
+
+Versions before `1.17.0` misread Mihon's timestamps, so some imported chapters showed dates tens of thousands of years in the future (such as `57589-10-12` in History). This is fixed in `1.17.0`, and dates stored by earlier imports are **repaired automatically the first time `1.17.0` starts**. There is nothing to do.
 
 ---
 
-## Migration Scenarios
+## Export to Tachiyomi Format (deprecated)
 
-### From Tachiyomi/Mihon to DexReader
+> **Deprecated.** `1.17.0` is the last release that can export to `.tachibk`; the next release removes the exporter. After that, only importing `.tachibk` files remains. If you need this export later, install DexReader `1.17.x` from the [releases page](https://github.com/remichan97/DexReader/releases).
 
-**Step-by-Step:**
+1. Choose **Library → Export Library → To Tachiyomi Format (.tachibk)…**.
+2. Read the notice and click **Proceed…**. It repeats the deprecation and what is exported.
+3. Pick where to save the `.tachibk` file.
 
-1. **On Android Device (Tachiyomi/Mihon):**
-   - Open Tachiyomi/Mihon
-   - Settings → Backup → Create backup
-   - Save backup file
-   - Transfer to computer via USB/cloud
+**Included:** manga metadata and covers, collections (as categories), reading progress and history, chapter metadata. Every entry is written under the English MangaDex source.
 
-2. **On Computer (DexReader):**
-   - Install DexReader
-   - Settings → Data Management → Import Library
-   - Select Tachiyomi/Mihon format
-   - Choose transferred backup file
-   - Review import summary
-   - Click Import
+**Not included:** DexReader app settings (themes, preferences), downloaded files.
 
-3. **Post-Migration:**
-   - Check library completeness
-   - Update manga metadata (fetch latest covers)
-   - Download chapters for offline reading
-   - Configure preferences
+### Why is the Tachiyomi export going away?
 
-### From DexReader to Tachiyomi/Mihon
+Mihon has announced that version `0.21.x` is the **last version that can restore Tachiyomi-format (`.tachibk`) backups**, and it is moving to a new backup format that hasn't been published yet. Other Tachiyomi forks may keep using the old format.
 
-**Step-by-Step:**
+What that means for you:
 
-1. **On Computer (DexReader):**
-   - Settings → Data Management → Export Library
-   - Select Tachiyomi/Mihon format
-   - Save backup file
-   - Transfer to Android device
-
-2. **On Android Device (Tachiyomi/Mihon):**
-   - Copy backup file to device
-   - Open Tachiyomi/Mihon
-   - Settings → Backup → Restore backup
-   - Select DexReader export file
-   - Confirm restoration
-
-3. **Post-Migration:**
-   - Verify manga appeared
-   - Check reading progress
-   - Update library
-   - Configure extensions (MangaDex)
-
-### Between DexReader Installations
-
-**Backup and Restore:**
-
-1. **On Old Device/Installation:**
-   - Export in DexReader format
-   - Save to USB drive or cloud storage
-
-2. **On New Device/Installation:**
-   - Install DexReader
-   - Import backup file
-   - Choose "Replace" or "Merge"
-   - Verify restoration
+- **If you want to restore a DexReader export in Mihon:** export it now with `1.17.0`, **restore it in Mihon `0.21.x` first**, and only then update Mihon. Later Mihon versions can't restore the file
+- **Importing into DexReader is not changing.** DexReader keeps reading `.tachibk` files from Tachiyomi, Mihon `0.21.x` and the forks that still use the format
+- **Support for Mihon's new format is planned** once Mihon publishes it
+- **DexReader backups (`.dexreader`) are unaffected**
 
 ---
 
-## Export Scheduling
+## Moving Between Devices
 
-### Manual Backups
+### Tachiyomi/Mihon → DexReader
 
-**Recommended Frequency:**
+1. Create a backup in Tachiyomi/Mihon and copy it to your computer
+2. In DexReader: **Library → Import Library → From Mihon/Tachiyomi Backup…**
+3. Check the result window, and add any other-language titles you want
+4. Verify the Library, collections and History, then re-download chapters you want offline
 
-- Weekly for active users
-- After major library changes
-- Before app updates
-- Before device changes
+### DexReader → DexReader
 
-### Backup Locations
+1. On the old installation: **Library → Export Library → To DexReader Backup…**, ticking everything you want to keep
+2. Copy the `.dexreader` file across
+3. On the new installation: **Library → Import Library → From DexReader Backup…**
+4. Re-apply your settings (they're not in the backup) and re-download chapters
 
-**Recommended Storage:**
+### DexReader → Tachiyomi/Mihon
 
-- External drive (USB, external HDD)
-- Cloud storage (Dropbox, Google Drive, OneDrive)
-- Network storage (NAS)
-- Multiple locations for redundancy
-
-**Naming Convention:**
-
-```
-dexreader-backup-2026-05-15.dexreader-backup
-tachiyomi-export-2026-05-15.tachibk
-```
-
-### Automatic Backups (Future Feature)
-
-Planned functionality:
-
-- Scheduled automatic exports
-- Configurable backup frequency
-- Automatic cloud upload
-- Backup rotation (keep last N backups)
+Use the [deprecated export](#export-to-tachiyomi-format-deprecated) while it's still available, and restore the file in Mihon `0.21.x` (or another fork that still reads `.tachibk`).
 
 ---
 
-## Troubleshooting
+## Backups vs Restore Points
 
-### Import Fails
+They protect against different things:
 
-**Common Causes:**
+|                  | DexReader backup (`.dexreader`)             | Restore Point                                          |
+| ---------------- | ------------------------------------------- | ------------------------------------------------------ |
+| **Where**        | A file you choose                           | Stored by DexReader (`~/.dexreader/snapshots`)         |
+| **Contains**     | What you tick in the export window          | Your whole library database *and* settings             |
+| **Restoring**    | Merges into the current library             | **Replaces** current data and restarts the app         |
+| **Good for**     | Moving to another device, keeping a copy elsewhere | Rolling back after a mistake or a bad update     |
+| **Managed from** | The Library menu                            | **Settings → Restore Points**                          |
 
-- Corrupted backup file
-- Incompatible format version
-- Insufficient permissions
-- Database locked
-
-**Solutions:**
-
-1. Verify file integrity
-2. Check file extension matches format
-3. Close other DexReader instances
-4. Try importing in safe mode
-5. Use older backup if available
-
-### Missing Manga After Import
-
-**Possible Reasons:**
-
-- Manga not from MangaDex (Tachiyomi imports)
-- Manga deleted from MangaDex
-- Import filtering applied
-
-**Verification:**
-
-1. Check import summary/log
-2. Review skipped items list
-3. Manually search for missing manga
-4. Re-add to library if available
-
-### Reading Progress Not Transferred
-
-**Check:**
-
-- Progress data in original backup
-- Import mode (merge vs. replace)
-- Manga ID matching
-
-**Solutions:**
-
-- Re-import with "Replace" mode
-- Manually update progress
-- Check export log for errors
-
-### Large Backup Files
-
-**Why It Happens:**
-
-- Large library (1000+ manga)
-- Extensive reading history
-- Many collections
-
-**Management:**
-
-- Compress backup files (.zip)
-- Clean up history before export
-- Remove unused collections
-- Split into multiple backups
-
----
-
-## Data Privacy
-
-### What's in Backup Files?
-
-**Included:**
-
-- Manga titles and IDs
-- Reading progress (chapter/page numbers)
-- Collections/categories
-- Timestamps
-- User preferences
-
-**NOT Included:**
-
-- MangaDex account credentials
-- Personal identifying information
-- Downloaded chapter files
-- API tokens
-
-### Sharing Backups
-
-**Safe to Share:**
-
-- Collection structures (as templates)
-- Reading lists (for recommendations)
-
-**NOT Safe to Share:**
-
-- Complete personal backups
-- Reading history (privacy concern)
-- Preference files (may contain sensitive data)
-
----
-
-## Advanced Features
-
-### Selective Export
-
-Export only specific parts of library:
-
-1. Settings → Data Management → Advanced Export
-2. Choose what to include:
-   - ☑️ Manga library
-   - ☑️ Reading progress
-   - ☑️ Collections
-   - ☐ Settings
-   - ☐ History
-3. Click Export
-
-### Batch Import
-
-Import multiple backup files:
-
-1. Settings → Data Management → Batch Import
-2. Select multiple files
-3. Review merge conflicts
-4. Choose merge strategy
-5. Import all
-
-### Export to JSON (Future)
-
-Planned feature for data analysis:
-
-- Human-readable format
-- Use in spreadsheets
-- Custom data processing
-- Integration with other tools
-
----
+Both are worth having. Restore Points live on the same disk as the app, so they don't help if the disk fails; a `.dexreader` file on an external drive or cloud storage does.
 
 ## Best Practices
 
-### Regular Backups
+- Export a `.dexreader` backup **before updating** DexReader and before big library changes
+- Keep a few dated copies rather than overwriting one file. The default name has no date, so rename them (for example `dexreader-backup-2026-11-09.dexreader`)
+- Store at least one copy off the machine (external drive or cloud storage)
+- Test a backup occasionally by importing it on another installation
 
-**Schedule:**
+## Privacy
 
-- Before major app updates
-- Weekly for active readers
-- After organizing library
-- Before device changes
-
-### Multiple Backup Copies
-
-**3-2-1 Rule:**
-
-- **3** copies of data
-- **2** different media types
-- **1** off-site copy
-
-**Implementation:**
-
-1. Local backup (computer)
-2. External drive backup
-3. Cloud storage backup
-
-### Version Control
-
-**Keep Multiple Versions:**
-
-```
-dexreader-backup-2026-05-01.dexreader-backup
-dexreader-backup-2026-05-08.dexreader-backup
-dexreader-backup-2026-05-15.dexreader-backup
-```
-
-Allows rollback if needed.
-
-### Test Restorations
-
-**Verify Backups Work:**
-
-1. Create test backup
-2. Import to fresh installation
-3. Verify data integrity
-4. Keep backup if successful
+A backup contains the titles in your library, reading progress, timestamps and collection names, so treat it as personal data. It does **not** contain MangaDex credentials (DexReader doesn't use any), your App Lock passphrase, downloaded chapter files, or app settings.
 
 ---
 
 ## Next Steps
 
-- **[Library Management](Library-Management)** - Organize your imported library
-- **[Downloads](Downloads)** - Re-download chapters after migration
-- **[User Guide](User-Guide)** - Learn all features
+- **[Library Management](Library-Management)**: organise your imported library
+- **[Downloads](Downloads)**: re-download chapters after a migration
+- **[Troubleshooting](Troubleshooting)**: import problems and recovery
+- **[What's New](Changelog-Window)**: see what each release changed

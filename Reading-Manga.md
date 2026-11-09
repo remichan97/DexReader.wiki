@@ -1,409 +1,169 @@
 # Reading Manga Guide
 
-Master DexReader's reader interface for the optimal manga reading experience.
+Everything about DexReader's reader: modes, controls, shortcuts and settings.
 
 ## Opening a Chapter
 
-### From Manga Detail Page
+- **From a manga's page:** click any chapter in the list, or use **Start Reading** (first chapter) or **Continue** (where you left off)
+- **From History:** click a recent entry, or its **Continue** button
+- **From Downloads:** click a downloaded chapter. This works offline
 
-1. Browse or search for manga
-2. Click manga card to open detail page
-3. View chapter list
-4. Click any chapter to start reading
+DexReader **resumes at the page you left off on**. A chapter you've already finished starts from the beginning. The reader opens full-window, without the sidebar.
 
-### From Library
-
-1. Go to Library view
-2. Click favorited manga
-3. Click chapter from list
-4. Reader opens automatically
-
-### From History
-
-1. Go to History view
-2. Click recently read manga
-3. Continue from last position
+When you open a chapter from History or Downloads, DexReader loads the series' whole chapter list, so **Previous Chapter** and **Next Chapter** work however long the series is.
 
 ---
 
 ## Reading Modes
 
-DexReader offers three distinct reading modes to suit different manga types and preferences.
+Switch modes from the **Settings** button in the reader header, or press `M` to cycle through them.
 
-### Single Page Mode
+### Single Page
 
-Display one page at a time.
+One page at a time. Best for portrait pages and close-up artwork.
 
-**Best For:**
+### Double Page
 
-- Portrait-oriented manga
-- Detailed artwork inspection
-- Mobile-style reading
-- Vertical panels
+Two pages side by side, like a printed book. Options:
 
-**Navigation:**
+- **Read right-to-left (manga style):** pages are arranged right to left. Turn this off for left-to-right comics
+- **Skip cover pages (show first page alone):** shows the first page by itself so later spreads pair up correctly
 
-- Arrow keys (← →)
-- Click left/right edges
-- Swipe (touch screens)
+The page counter reflects the pairing (for example *Page 4-5/24*).
 
-**Layout:**
+### Vertical Scroll
 
-- Page centered on screen
-- Fit-to-width or fit-to-height
-- Auto-scaling based on page dimensions
-
-### Double Page Mode
-
-Display two pages side-by-side.
-
-**Best For:**
-
-- Landscape spreads
-- Traditional manga reading
-- Two-page artwork
-- Book-like experience
-
-**Navigation:**
-
-- Arrow keys (← →) advance by 2 pages
-- Click left/right edges
-- Right-to-left reading order (manga standard)
-
-**Layout:**
-
-- Pages arranged right-to-left
-- Maintains aspect ratio
-- Spreads detected automatically
-
-### Vertical Scroll Mode
-
-Continuous vertical scrolling through all pages.
-
-**Best For:**
-
-- Webtoons
-- Long strip format
-- Continuous reading flow
-- Touch screens
-
-**Navigation:**
-
-- Mouse wheel or trackpad
-- Arrow keys (↑ ↓)
-- Scrollbar
-- Touch drag
-
-**Layout:**
-
-- Pages stacked vertically
-- Full width display
-- Smooth scrolling
+All pages stacked in a continuous scroll. Best for webtoons and long strips. Scroll with the mouse wheel, trackpad or scroll bar.
 
 ---
 
-## Reader Controls
+## Controls
 
-### Navigation Controls
+### Moving between pages
 
-**Keyboard Shortcuts:**
+| Action                   | Keys / mouse                                      |
+| ------------------------ | ------------------------------------------------- |
+| Next page                | `→`, `PageDown`, `Enter` or `Space`; click the **right 60%** of the page |
+| Previous page            | `←`, `PageUp` or `Shift+Space`; click the **left 40%** of the page |
+| First / last page        | `Home` / `End`                                    |
+| Previous / next chapter  | `↑` / `↓`                                         |
+| Show or hide the chapter list | `L`                                          |
+| Back (or close the chapter list) | `Esc`                                     |
 
-| Action | Shortcut |
-|--------|----------|
-| Next page | `→` or `Space` |
-| Previous page | `←` or `Shift+Space` |
-| First page | `Home` |
-| Last page | `End` |
-| Close reader | `Esc` |
+In vertical mode the mouse wheel and scroll bar move through the pages, and `Space` / `Shift+Space` move by page.
 
-**Mouse Controls:**
+At the end of a chapter an overlay offers **Previous Chapter**, **Next Chapter** and **Back to Manga Details**.
 
-- Click left edge → Previous page
-- Click right edge → Next page
-- Click center → Toggle UI
-- Scroll wheel → Zoom (or navigate in vertical mode)
+### Zoom, fit and pan
 
-**Touch Controls:**
+| Action                    | Keys / mouse                              |
+| ------------------------- | ----------------------------------------- |
+| Zoom in / out             | `Ctrl` + `+` / `Ctrl` + `-`, or `Ctrl` + mouse wheel (zooms towards the cursor) |
+| Reset zoom                | `Ctrl+0`                                  |
+| Cycle fit modes           | `Z`                                       |
+| Pan around a zoomed page  | Click and drag                            |
 
-- Swipe left → Next page
-- Swipe right → Previous page
-- Pinch → Zoom in/out
-- Tap center → Toggle UI
+**Fit modes:** **Width** (page fills the window width), **Height** (the default; whole page height visible), **100%** (actual size) and a custom zoom level once you've zoomed manually. Use the **zoom controls** in the header to pick one, or **Reset to Default** to go back to *fit to height*.
 
-### Zoom & Pan
+While you're zoomed in, clicking the page no longer turns it, so dragging doesn't flip pages by accident.
 
-**Zooming:**
+### The header
 
-- `Ctrl +` or scroll up → Zoom in
-- `Ctrl -` or scroll down → Zoom out
-- `Ctrl 0` → Reset zoom to fit screen
-- Double-click → Toggle between fit and actual size
+The bar at the top shows the manga and chapter, a **Chapters** button (opens the chapter list on the side), **Settings** (reading mode), the **zoom controls** with the current zoom percentage, and the **page counter** (such as *5/24*). It also tells you where pages come from: *Streaming from MangaDex* or *Reading from local storage* for downloaded chapters. An **Incognito** badge appears when you've gone incognito.
 
-**Panning:**
+---
 
-- Click and drag → Move around page
-- Works when zoomed in
-- Edge detection for auto-scroll
+## Reader Settings
 
-### Reading Settings
+### Per manga
 
-Access via reader toolbar (bottom):
+Changing the reading mode (or the double-page options) in the reader applies **to that manga only**, so you can read a webtoon vertically and everything else in double page mode.
 
-**Page Fit Options:**
+### Global defaults
 
-- Fit to Width - Page spans screen width
-- Fit to Height - Page spans screen height
-- Fit to Screen - Entire page visible
-- Original Size - No scaling
+**Settings → Reader** controls what every manga uses until you override it:
 
-**Background Color:**
-
-- White - Bright reading
-- Gray - Reduced contrast
-- Black - Dark reading (night mode)
-
-**Reading Direction:**
-
-- Right-to-Left (default) - Traditional manga
-- Left-to-Right - Western comics
+- **Default reading mode**, plus the double-page options (skip cover pages, right-to-left)
+- **Force dark mode in reader:** always use a dark background, whatever the app theme
+- **Image quality:** **High Quality** (full resolution, more bandwidth) or **Data Saver** (compressed images, less bandwidth)
+- **Per-Manga Overrides:** a list of manga with their own settings. **Reset** one, or **Clear All** to return everything to the defaults
 
 ---
 
 ## Progress Tracking
 
-DexReader automatically tracks your reading progress.
+Your place is saved automatically as you read, per chapter, and survives restarts. Progress feeds the bars on your Library cards and the [History](User-Guide#history) feed.
 
-### Auto-Save
+To read without leaving a trace, use **File → Go Incognito** (`Ctrl+Shift+N`). Nothing is recorded until you leave incognito.
 
-- Last read page saved automatically
-- Progress persists across sessions
-- Per-chapter tracking
+## Offline Reading
 
-### Resuming Reading
+Downloaded chapters open straight from your disk, with no waiting and no internet needed. See [Downloads](Downloads). If you open a chapter that isn't downloaded while offline, DexReader says so: *"This chapter isn't downloaded. You need to be online to read it."*
 
-**Continue from Last Position:**
+## Preloading and Memory
 
-1. Open previously read chapter
-2. Auto-jump to last page prompt appears
-3. Click "Yes" to resume or "No" to start from beginning
-
-**Manual Jump:**
-
-1. Open chapter
-2. Use page slider at bottom
-3. Drag to any page number
-
-### Chapter Completion
-
-- Marked complete when reaching last page
-- Progress shows in chapter lists
-- Completion tracked for statistics
+DexReader keeps recently read chapters ready so turning pages and chapters is quick. How much memory that uses is set under **Settings → Performance → Chapter Cache Size**: **Low** (1–2 chapters), **Normal** (3–4, recommended), **High** (5–7) or **Custom**. Raise it for smoother reading on a machine with plenty of RAM, and lower it on a modest one.
 
 ---
 
-## Reader Interface
+## Keyboard Shortcuts
 
-### Header Bar
+### Pages and chapters
 
-Top bar with chapter info:
+- `→` / `PageDown` / `Enter` / `Space`: next page
+- `←` / `PageUp` / `Shift+Space`: previous page
+- `Home` / `End`: first / last page
+- `↑` / `↓`: previous / next chapter
+- `L`: toggle the chapter list
+- `Esc`: back, or close the chapter list
 
-- Manga title
-- Chapter number and title
-- Close button
-- Settings button
+### Modes and zoom
 
-### Footer Bar
+- `M`: cycle reading modes
+- `Z`: cycle fit modes
+- `Ctrl+0`: reset zoom
+- `Ctrl` + `+` / `-`: zoom in / out
+- `Ctrl` + mouse wheel: zoom at the cursor
 
-Bottom bar with controls:
+### Anywhere in the app
 
-- Page counter (e.g., "5 / 24")
-- Page slider for quick navigation
-- Reading mode selector
-- Zoom controls
-- Settings menu
+- `F11`: fullscreen
+- `Ctrl+/`: show the shortcuts list
 
-### Toggle UI
-
-Hide/show controls for immersive reading:
-
-- Click center of page
-- Press `F` key
-- Auto-hides after inactivity (optional)
-
----
-
-## Advanced Features
-
-### Preloading
-
-DexReader preloads adjacent pages for smooth reading:
-
-- Next 2-3 pages loaded in background
-- Previous 1-2 pages cached
-- Reduces loading delays
-
-### Image Quality
-
-**Auto Quality Selection:**
-
-- Adapts to screen resolution
-- Balances quality and loading speed
-- Respects bandwidth settings
-
-**Manual Override (Settings):**
-
-- High Quality - Best visual fidelity
-- Medium Quality - Balanced
-- Low Quality - Fast loading
-
-### Offline Reading
-
-Read downloaded chapters without internet:
-
-1. Download chapter first (see [Downloads](Downloads))
-2. Open chapter normally
-3. Reads from local cache
-4. No loading delays
-
----
-
-## Reading Strategies
-
-### Binge Reading
-
-For reading multiple chapters:
-
-1. Use **Double Page Mode** for speed
-2. Enable **Auto-advance** (optional setting)
-3. Use `Space` key for quick page turns
-4. Hide UI for immersion
-
-### Detailed Inspection
-
-For artwork appreciation:
-
-1. Use **Single Page Mode**
-2. Zoom in on details
-3. Pan around page
-4. Toggle between fit modes
-
-### Webtoon Style
-
-For vertical scrolling manga:
-
-1. Use **Vertical Scroll Mode**
-2. Fit to Width
-3. Smooth scroll with mouse wheel
-4. Touch-friendly on tablets
-
----
-
-## Keyboard Shortcuts Reference
-
-### Navigation
-
-- `→` / `Space` - Next page
-- `←` / `Shift+Space` - Previous page
-- `↑` / `↓` - Scroll (vertical mode)
-- `Home` - First page
-- `End` - Last page
-- `Esc` - Close reader
-
-### View Controls
-
-- `F` - Toggle UI
-- `F11` - Fullscreen
-- `1` - Single Page Mode
-- `2` - Double Page Mode
-- `3` - Vertical Scroll Mode
-
-### Zoom
-
-- `Ctrl +` - Zoom in
-- `Ctrl -` - Zoom out
-- `Ctrl 0` - Reset zoom
-- `Ctrl Scroll` - Zoom in/out
-
-### Quick Actions
-
-- `B` - Bookmark current page
-- `S` - Take screenshot (if enabled)
-- `I` - Show chapter info
+(On macOS use `Cmd` in place of `Ctrl`.)
 
 ---
 
 ## Troubleshooting
 
-### Pages Not Loading
+### Pages won't load or stay blank
 
-- Check internet connection
-- Verify MangaDex API status
-- Try refreshing the page
-- Check if chapter is available in your region
+- Check your internet connection, and that you haven't chosen **Go Offline**
+- Try going back and reopening the chapter
+- Check whether the chapter loads on the MangaDex website. If it doesn't, the problem is on MangaDex's side
 
-### Slow Loading
+### Loading is slow
 
-- Reduce image quality in settings
-- Enable data saver mode
-- Check internet speed
-- Clear image cache
+- Switch **Settings → Reader → Image quality** to **Data Saver**
+- Check your connection and close other bandwidth-heavy programs
+- Download the chapter first for instant, offline reading
 
-### Zoom Issues
+### Keys don't respond
 
-- Reset zoom with `Ctrl 0`
-- Check if fit mode is enabled
-- Try different page fit options
-- Restart reader
+Click inside the DexReader window so it has focus. In vertical mode, `Space` / `Shift+Space` move by page and the wheel scrolls.
 
-### Controls Not Working
+### The page is too big or too small
 
-- Check keyboard shortcuts settings
-- Verify no conflicting key bindings
-- Try mouse controls instead
-- Restart application
+Press `Ctrl+0`, or press `Z` to cycle fit modes.
 
----
+### Double-page pairs look wrong
 
-## Customization Tips
-
-### Optimizing for Screen Size
-
-**Laptop/Desktop:**
-
-- Use Double Page Mode
-- Fit to Height for portrait pages
-- Fit to Width for landscape spreads
-
-**Tablet:**
-
-- Use Vertical Scroll Mode
-- Touch controls enabled
-- Larger UI elements
-
-**High-DPI Displays:**
-
-- Enable high quality images
-- Original size zoom
-- Retina-ready rendering
-
-### Reading at Night
-
-- Dark background color
-- Reduce screen brightness
-- Enable blue light filter (OS-level)
-- Consider night mode theme
-
-### Performance Optimization
-
-- Reduce preload count (slower connections)
-- Lower image quality setting
-- Clear cache regularly
-- Close other applications
+Toggle **Skip cover pages**, or **Read right-to-left**, in the reader settings. If a particular chapter still looks off, switch that manga to Single Page.
 
 ---
 
 ## Next Steps
 
-- **[Downloads](Downloads)** - Download chapters for offline reading
-- **[Library Management](Library-Management)** - Track reading progress
-- **[User Guide](User-Guide)** - Explore other features
+- **[Downloads](Downloads)**: read offline
+- **[Library Management](Library-Management)**: keep track of what you read
+- **[User Guide](User-Guide)**: the rest of the app

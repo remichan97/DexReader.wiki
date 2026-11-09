@@ -54,6 +54,8 @@ All commits must follow [Conventional Commits](https://www.conventionalcommits.o
 
 Pre-commit hooks (via Husky + commitlint + lint-staged) enforce the commit message format and run `typecheck` and `lint`. **Never skip hooks with `--no-verify`.**
 
+A release commit is the one special case: its first line must be exactly `chore: vX.Y.Z release` for the pipeline to tag it (see [[Release Process]]).
+
 ### AI-authorship disclosure
 
 Any commit where an AI coding assistant (e.g. Claude Code) authored or materially contributed to the change must include a trailer:
@@ -74,4 +76,10 @@ npm run lint
 npm run test
 ```
 
-See [[Getting Started]] for the full script list and [[Release Process]] for what happens after a PR merges.
+See [[Getting Started]] for the script list and [[Release Process]] for what happens after a PR merges. CI runs all three on Node 24, and PR checks also comment the test result and coverage on the pull request.
+
+## Further Reading in the Repository
+
+- `docs/`: architecture write-ups (`docs/architecture/`), the API reference, component library and design system
+- `.ai/`: living notes on current state, patterns and the technology stack
+- `CLAUDE.md`: the contributor and AI-assistant guide to the codebase, mirrored by the pages of this wiki

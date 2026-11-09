@@ -41,72 +41,100 @@ Download the latest version from the [GitHub Releases](https://github.com/remich
 
 ## First Launch
 
-### 1. Welcome Screen
+### 1. The main interface
 
-When you first launch DexReader, you'll see the main interface with four main views:
+DexReader opens on the **Browse** view (you can change the startup page under **Settings → Appearance**). The sidebar switches between four main views, with **Settings** alongside:
 
-- **Browse** - Search and discover manga from MangaDex
-- **Library** - Your personal manga collection
-- **Downloads** - Manage offline chapters
-- **History** - Track your reading activity
+- **Browse** (`Ctrl+1`): search and discover manga from MangaDex
+- **Library** (`Ctrl+2`): your personal manga collection
+- **Downloads** (`Ctrl+3`): manage offline chapters
+- **History** (`Ctrl+4`): track your reading activity
 
-### 2. Browse Manga
+### 2. Browse manga
 
-1. Click on **Browse** in the sidebar
-2. Use the search bar to find manga by title
-3. Apply filters (tags, content rating, status) to refine results
-4. Click on any manga card to view details
+1. Use the search bar to find manga by title
+2. Click **Filters** to narrow by content rating, status, demographic, tags and more, then click **Apply Filters**
+3. Click any manga card to view its details
 
-### 3. Add to Library
+### 3. Add to your Library
 
-To bookmark a manga:
-
-1. Open any manga detail page
-2. Click the **heart icon** to add it to favorites
+1. Open a manga's page
+2. Click the heart button (**Add to Library**)
 3. Find it later in your **Library** view
 
-### 4. Start Reading
+### 4. Start reading
 
-1. On a manga detail page, click on any chapter
-2. The reader will open with your preferred reading mode
-3. Use arrow keys or click edges to navigate pages
-4. Your progress is automatically saved
+1. On a manga's page, click a chapter, or **Start Reading** / **Continue**
+2. The reader opens in your preferred reading mode
+3. Use the arrow keys, or click the left and right sides of the page, to turn pages
+4. Your progress is saved automatically, and reopening a chapter resumes where you stopped
 
 ## Quick Tour of Features
 
 ### Browse & Search
 
-- **Search by title** with the search bar
-- **Filter by tags** (e.g., Action, Romance, Comedy)
-- **Save search presets** for frequently used searches
-- **Apply content ratings** (Safe, Suggestive, Erotica)
+- **Search by title**, then **filter by tags** (include and exclude), content rating, status and demographic
+- **Save search presets** for searches you repeat
 
 ### Library Management
 
-- **Favorites** - All bookmarked manga
-- **Collections** - Organize manga into custom groups
-- **Advanced search** - Use special syntax like `status:reading` or `tag:action`
-- **Check for updates** - Find new chapters for your favorites
+- **Favourites**: everything you've bookmarked
+- **Collections**: organise manga into your own groups
+- **Search syntax** such as `status:ongoing` or `tag:romance`
 
 ### Reading Experience
 
-- **Single Page** - One page at a time
-- **Double Page** - Two pages side-by-side (like a book)
-- **Vertical Scroll** - Scroll continuously through pages
-- **Zoom & Pan** - Click and drag to explore detailed artwork
+- **Single Page**, **Double Page** and **Vertical Scroll** modes (press `M` to cycle)
+- **Zoom and pan**, with fit modes (press `Z`)
+- **Per-manga settings**: each manga can have its own reading mode
 
 ### Downloads
 
-- **Download chapters** for offline reading
-- **Download entire titles** with one click
-- **Manage storage** by deleting old downloads
+- **Download chapters** for offline reading, or a whole series with **Download All**
+- **Manage storage** from Settings → Storage
+
+### Backups
+
+- **Library → Export Library** saves a `.dexreader` backup, and **Import Library** brings one back (or imports a Mihon/Tachiyomi backup). See [Import & Export](Import-and-Export)
+- **Settings → Restore Points** snapshots your library and settings so you can roll back
+
+### Staying up to date
+
+- DexReader can update itself (**Settings → Advanced → Application Updates**)
+- **Help → What's New…** shows the release notes for every version, offline. See [What's New](Changelog-Window)
+
+## Building from Source
+
+Want to run or hack on DexReader? You'll need **Node.js 24 or later** and npm.
+
+```bash
+git clone https://github.com/remichan97/DexReader.git
+cd DexReader
+npm install
+npm run dev        # dev server with hot reload (restart Electron after main/preload changes)
+```
+
+Useful scripts:
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development app with hot reload for the renderer |
+| `npm run typecheck` | Type-check the main/preload and renderer projects |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier |
+| `npm run test` | Run the Vitest suite once (`test:watch` and `test:coverage` also exist) |
+| `npm run build` | Typecheck plus a production build (no installer) |
+| `npm run build:win` / `build:mac` / `build:linux` | Package an installer on the matching OS (output in `dist/`) |
+
+`typecheck`, `lint` and `test` are the three quality gates that must pass before a PR. See [[Contributing]].
 
 ## Next Steps
 
-- **[User Guide](User-Guide)** - Detailed walkthrough of all features
-- **[Browse & Search](Browse-and-Search)** - Master search filters and presets
-- **[Library Management](Library-Management)** - Organize your collection effectively
-- **[Reading Manga](Reading-Manga)** - Learn reader controls and shortcuts
+- **[User Guide](User-Guide)**: detailed walkthrough of all features
+- **[Browse & Search](Browse-and-Search)**: master search filters and presets
+- **[Library Management](Library-Management)**: organise your collection
+- **[Reading Manga](Reading-Manga)**: reader controls and shortcuts
+- **[Import & Export](Import-and-Export)**: bring your library over from Mihon/Tachiyomi
 
 ## Need Help?
 
